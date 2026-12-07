@@ -1725,14 +1725,15 @@
     <div id="toastContainer" class="toast-container"></div>
 
     <footer>
-        <strong style="color: var(--intl-orange);">INTERNATIONAL MOTORS</strong> • Portal Operativo EAP - Equipo Fer (Fer, Diego, Arleth y Dayana) | Sistema autónomo con almacenamiento local
+        <strong style="color: var(--intl-orange);">INTERNATIONAL MOTORS</strong> • Portal Operativo EAP - Equipo Fer (Fer, Diego, Arleth y Dayana) | Sincronizado con Google Sheets
     </footer>
 
     <script>
         /* ==========================================================================
-           LÓGICA DE ESTADO Y PERSISTENCIA LOCAL
+           LÓGICA DE ESTADO Y PERSISTENCIA (GOOGLE SHEETS + LOCALSTORAGE)
            ========================================================================== */
         const STORAGE_KEY = 'intl_motors_eap_equipo_fer_v2';
+        const SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxrVv1QNOaNRHHEGwmZBmISERIBLK20G7eWuty6CQTbDkaFXfVUdSUm6to_K9qBc1jD8Q/exec';
         const TEAM_MEMBERS = ['Fer', 'Diego', 'Arleth', 'Dayana'];
         const MEMBER_COLORS = {
             'Fer': '#0B1F3A',
@@ -1960,43 +1961,77 @@
             ];
         }
 
-        function initApp() {
+        function loadFromLocalStorageFallback() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        return parsed.map(c => ({
+                            ...c,
+                            completed: c.completed === true || String(c.completed).toLowerCase() === 'true',
+                            rebound: c.rebound === true || String(c.rebound).toLowerCase() === 'true',
+                            documents: Array.isArray(c.documents) ? c.documents : []
+                        }));
+                    }
+                }
+            } catch (e) {}
+            return getDefaultDemoCases();
+        }
+
+        async function initApp() {
             const now = new Date();
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
             const dateStr = now.toLocaleDateString('es-MX', options);
             document.getElementById('headerDate').textContent =
                 dateStr.charAt(0).toUpperCase() + dateStr.slice(1) + ' • Operación EAP';
 
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        state.cases = parsed.map(c => ({
-                            ...c,
-                            documents: Array.isArray(c.documents) ? c.documents : []
-                        }));
-                    } else {
-                        state.cases = getDefaultDemoCases();
-                        saveState();
-                    }
-                } else {
-                    state.cases = getDefaultDemoCases();
-                    saveState();
-                }
-            } catch (e) {
-                state.cases = getDefaultDemoCases();
-            }
-
+            state.cases = loadFromLocalStorageFallback();
             renderAll();
+
+            if (!SHEETS_WEB_APP_URL) return;
+
+            try {
+                const res = await fetch(SHEETS_WEB_APP_URL, { cache: 'no-store' });
+                if (!res.ok) throw new Error('Respuesta no OK');
+                const data = await res.json();
+                if (data && Array.isArray(data.cases)) {
+                    state.cases = data.cases.map(c => ({
+                        ...c,
+                        completed: c.completed === true || String(c.completed).toLowerCase() === 'true',
+                        rebound: c.rebound === true || String(c.rebound).toLowerCase() === 'true',
+                        documents: Array.isArray(c.documents) ? c.documents : []
+                    }));
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cases));
+                    renderAll();
+                }
+            } catch (err) {
+                showToast('Modo local activo: no se pudo sincronizar con Google Sheets');
+            }
         }
 
         function saveState() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cases));
             } catch (e) {
-                showToast('Aviso: El archivo es muy pesado para memoria permanente del navegador, pero sigue disponible en esta sesión.');
+                showToast('Aviso: Límite de almacenamiento local alcanzado; sincronizando con la hoja.');
             }
+
+            if (!SHEETS_WEB_APP_URL) return;
+
+            const cleanCasesForSheet = state.cases.map(({ documents, ...rest }) => rest);
+
+            fetch(SHEETS_WEB_APP_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    action: 'syncAll',
+                    cases: cleanCasesForSheet
+                })
+            }).catch(() => {
+                showToast('No se pudo enviar el cambio a Google Sheets');
+            });
         }
 
         function showToast(msg) {
@@ -2730,7 +2765,8 @@
                 c.createdAt
             ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
 
-            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            const csvContent = '﻿' + [headers.join(','), ...rows].join('
+');
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
