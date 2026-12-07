@@ -1,0 +1,3075 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Operativo EAP - Equipo Fer | International Motors</title>
+    <style>
+        /* ==========================================================================
+           PALETA CORPORATIVA INTERNATIONAL MOTORS (NARANJA #FF5A00 & NAVY #0B1F3A)
+           100% CSS Nativo Autocontenido - Sin dependencias externas
+           ========================================================================== */
+        :root {
+            --bg-page: #F3F5F8;
+            --bg-card: #FFFFFF;
+            --bg-header: #0B1F3A;
+            --bg-header-deep: #071426;
+            --text-main: #0B1F3A;
+            --text-muted: #475569;
+            --text-light: #94A3B8;
+            --border-color: #E2E8F0;
+            --border-dark: #1E3A5F;
+
+            /* Naranja Corporativo International Motors */
+            --intl-orange: #FF5A00;
+            --intl-orange-hover: #E04F00;
+            --intl-orange-light: #FFF3EC;
+            --intl-orange-border: #FFD3BA;
+
+            /* Azul Marino Corporativo */
+            --navy: #0B1F3A;
+            --navy-hover: #13294B;
+            --navy-light: #EBF1F8;
+
+            /* Estados Operativos */
+            --emerald: #059669;
+            --emerald-light: #D1FAE5;
+            --emerald-border: #A7F3D0;
+
+            --amber: #D97706;
+            --amber-light: #FEF3C7;
+            --amber-border: #FDE68A;
+
+            --crimson: #DC2626;
+            --crimson-light: #FEF2F2;
+            --crimson-border: #FECACA;
+
+            --radius-lg: 12px;
+            --radius-md: 8px;
+            --radius-sm: 6px;
+            --shadow-sm: 0 1px 2px 0 rgba(11, 31, 58, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(11, 31, 58, 0.09), 0 2px 4px -2px rgba(11, 31, 58, 0.05);
+            --shadow-lg: 0 12px 24px -4px rgba(11, 31, 58, 0.18), 0 4px 8px -4px rgba(11, 31, 58, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.45;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ENCABEZADO CORPORATIVO INTERNATIONAL MOTORS */
+        header {
+            background: linear-gradient(180deg, var(--bg-header) 0%, var(--bg-header-deep) 100%);
+            color: #FFFFFF;
+            padding: 0.85rem 1.5rem;
+            box-shadow: var(--shadow-md);
+            border-bottom: 4px solid var(--intl-orange);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .intl-logo-lockup {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            background-color: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 90, 0, 0.45);
+            padding: 0.35rem 0.65rem;
+            border-radius: var(--radius-md);
+        }
+
+        .intl-wordmark {
+            font-weight: 900;
+            font-size: 0.92rem;
+            letter-spacing: 0.09em;
+            color: #FFFFFF;
+            line-height: 1;
+        }
+
+        .intl-wordmark span {
+            display: block;
+            font-size: 0.58rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            color: var(--intl-orange);
+            margin-top: 2px;
+        }
+
+        .brand-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .brand-sub {
+            font-size: 0.74rem;
+            color: #CBD5E1;
+            margin-top: 2px;
+        }
+
+        /* SELECTOR DE PERFILES */
+        .profile-switcher {
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-header-deep);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid var(--border-dark);
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .profile-btn {
+            background: transparent;
+            border: none;
+            color: #CBD5E1;
+            padding: 0.42rem 0.85rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .profile-btn:hover {
+            color: #FFFFFF;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-btn.active {
+            background-color: var(--intl-orange);
+            color: #FFFFFF;
+            box-shadow: 0 2px 8px rgba(255, 90, 0, 0.45);
+        }
+
+        .role-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* BOTONES UTILITARIOS */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            padding: 0.45rem 0.8rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .btn-header {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #F1F5F9;
+            border-color: var(--border-dark);
+        }
+        .btn-header:hover {
+            background-color: rgba(255, 255, 255, 0.18);
+            color: #FFFFFF;
+        }
+
+        .btn-demo {
+            background-color: rgba(255, 90, 0, 0.18);
+            color: #FFD3BA;
+            border-color: rgba(255, 90, 0, 0.55);
+        }
+        .btn-demo:hover {
+            background-color: var(--intl-orange);
+            color: #FFFFFF;
+        }
+
+        .btn-danger-soft {
+            background-color: rgba(220, 38, 38, 0.2);
+            color: #FECACA;
+            border-color: rgba(220, 38, 38, 0.5);
+        }
+        .btn-danger-soft:hover {
+            background-color: var(--crimson);
+            color: #FFFFFF;
+        }
+
+        .btn-primary {
+            background-color: var(--intl-orange);
+            color: #FFFFFF;
+        }
+        .btn-primary:hover {
+            background-color: var(--intl-orange-hover);
+            box-shadow: 0 3px 8px rgba(255, 90, 0, 0.35);
+        }
+
+        .btn-navy {
+            background-color: var(--navy);
+            color: #FFFFFF;
+        }
+        .btn-navy:hover {
+            background-color: var(--navy-hover);
+        }
+
+        .btn-emerald {
+            background-color: var(--emerald);
+            color: #FFFFFF;
+        }
+        .btn-emerald:hover {
+            background-color: #047857;
+        }
+
+        .btn-outline {
+            background-color: #FFFFFF;
+            border-color: var(--border-color);
+            color: var(--text-main);
+        }
+        .btn-outline:hover {
+            background-color: #F8FAFC;
+            border-color: #CBD5E1;
+        }
+
+        .btn-rebound-active {
+            background-color: var(--crimson-light);
+            border-color: var(--crimson-border);
+            color: var(--crimson);
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        main {
+            max-width: 1440px;
+            width: 100%;
+            margin: 1.25rem auto;
+            padding: 0 1.25rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* BANNER DE ALERTAS URGENTES */
+        .urgent-banner {
+            background-color: var(--intl-orange-light);
+            border: 1px solid var(--intl-orange-border);
+            border-left: 5px solid var(--intl-orange);
+            color: #7C2D12;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            font-size: 0.84rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .urgent-pulse {
+            width: 9px;
+            height: 9px;
+            background-color: var(--intl-orange);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 0 0 rgba(255, 90, 0, 0.7);
+            animation: pulse 1.5s infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 90, 0, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(255, 90, 0, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 90, 0, 0); }
+        }
+
+        /* TARJETAS KPI SUPERIORES */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .kpi-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--intl-orange);
+            border-radius: var(--radius-lg);
+            padding: 1.15rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .kpi-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.55rem;
+        }
+
+        .kpi-title {
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .kpi-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .kpi-main-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-number {
+            font-size: 1.9rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--text-main);
+        }
+
+        .kpi-subtext {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background-color: #E2E8F0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 0.45rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* TARJETAS DE EQUIPO (VISTA SUPERVISORA FER) */
+        .team-section {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.85rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .section-heading h2 {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0.9rem;
+        }
+
+        .member-card {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.95rem;
+            background-color: #FAFBFC;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            position: relative;
+        }
+
+        .member-card:hover {
+            border-color: var(--intl-orange);
+            background-color: #FFFFFF;
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+        .member-card.selected-filter {
+            border: 2px solid var(--intl-orange);
+            background-color: #FFFFFF;
+            box-shadow: var(--shadow-md);
+        }
+
+        .member-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.65rem;
+        }
+
+        .member-identity {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .member-stats-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 0.45rem;
+        }
+
+        /* FORMULARIO DE ALTA RÁPIDA (CAMPOS 100% OPCIONALES) */
+        .form-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--intl-orange);
+            border-radius: var(--radius-lg);
+            padding: 1.15rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+            gap: 0.75rem;
+            align-items: end;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .field-group label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .input-control {
+            width: 100%;
+            padding: 0.48rem 0.65rem;
+            font-size: 0.82rem;
+            border: 1px solid #CBD5E1;
+            border-radius: var(--radius-sm);
+            background-color: #FFFFFF;
+            color: var(--text-main);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .input-control:focus {
+            outline: none;
+            border-color: var(--intl-orange);
+            box-shadow: 0 0 0 3px rgba(255, 90, 0, 0.14);
+        }
+
+        /* TABLERO KANBAN DE 2 COLUMNAS */
+        .kanban-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 1.15rem;
+            align-items: start;
+        }
+
+        .kanban-column {
+            background-color: #EAEEF4;
+            border: 1px solid #DAE1EC;
+            border-radius: var(--radius-lg);
+            padding: 0.95rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            min-height: 360px;
+        }
+
+        .column-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #CBD5E1;
+        }
+
+        .column-title {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .count-pill {
+            background-color: var(--navy);
+            color: #FFFFFF;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        /* TARJETA DE CASO */
+        .case-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.95rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .case-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .case-card.urgent-martha {
+            border-left: 5px solid var(--crimson);
+            background-color: #FFFDFD;
+        }
+
+        .case-card.urgent-credithold {
+            border-left: 5px solid var(--amber);
+            background-color: #FFFDF7;
+        }
+
+        .case-card.completed-card {
+            border-left: 5px solid var(--emerald);
+            opacity: 0.96;
+        }
+
+        .case-top-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            align-items: center;
+        }
+
+        .tag {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .tag-martha {
+            background-color: var(--crimson);
+            color: #FFFFFF;
+        }
+
+        .tag-credithold {
+            background-color: var(--amber);
+            color: #FFFFFF;
+        }
+
+        .tag-owner {
+            background-color: var(--navy-light);
+            color: var(--navy);
+            border: 1px solid #C6D8EE;
+        }
+
+        .tag-source {
+            background-color: #F1F5F9;
+            color: #334155;
+            border: 1px solid #CBD5E1;
+        }
+
+        .tag-line {
+            background-color: #E0F2FE;
+            color: #0369A1;
+            border: 1px solid #BAE6FD;
+        }
+
+        /* ETIQUETA ANTI-DUPLICACIÓN / YA EN PROCESO */
+        .tag-in-progress {
+            background-color: var(--intl-orange-light);
+            color: #9A3412;
+            border: 1px solid var(--intl-orange-border);
+        }
+
+        .tag-completed-dup {
+            background-color: var(--emerald-light);
+            color: #065F46;
+            border: 1px solid var(--emerald-border);
+        }
+
+        /* ALERTA EN VIVO ANTI-DUPLICADOS EN FORMULARIO Y MODAL */
+        .dup-alert-box {
+            margin-top: 0.75rem;
+            padding: 0.75rem 0.9rem;
+            border-radius: var(--radius-md);
+            background-color: #FFFBEB;
+            border: 1px solid #F59E0B;
+            border-left: 5px solid var(--intl-orange);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: #78350F;
+        }
+
+        .dup-match-item {
+            background-color: #FFFFFF;
+            border: 1px solid #FDE68A;
+            border-radius: var(--radius-sm);
+            padding: 0.5rem 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* RADAR DE CASOS ACTIVOS / ANTI-DUPLICADOS */
+        .radar-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--navy);
+            border-radius: var(--radius-lg);
+            padding: 1rem 1.15rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .radar-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .radar-pills-row {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .radar-owner-chip {
+            background-color: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            border-radius: var(--radius-sm);
+            padding: 0.35rem 0.65rem;
+            font-size: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--navy);
+            font-weight: 600;
+        }
+
+        .case-card.highlight-flash {
+            outline: 3px solid var(--intl-orange);
+            box-shadow: 0 0 0 6px rgba(255, 90, 0, 0.22);
+            transition: outline 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .case-title-line {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .case-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+            gap: 0.4rem;
+            background-color: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: var(--radius-sm);
+            padding: 0.55rem;
+            font-size: 0.75rem;
+        }
+
+        .meta-item span {
+            display: block;
+            font-size: 0.66rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .meta-item strong {
+            color: var(--text-main);
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        .case-actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.45rem;
+            padding-top: 0.4rem;
+            border-top: 1px dashed #E2E8F0;
+        }
+
+        /* BOTÓN Y PANEL DE DOCUMENTOS POR CASO */
+        .btn-docs {
+            background-color: var(--navy-light);
+            color: var(--navy);
+            border: 1px solid #BFD3EC;
+            font-weight: 700;
+        }
+        .btn-docs:hover {
+            background-color: var(--navy);
+            color: #FFFFFF;
+            border-color: var(--navy);
+        }
+        .btn-docs.has-docs {
+            background-color: var(--intl-orange-light);
+            color: var(--intl-orange);
+            border-color: var(--intl-orange-border);
+        }
+        .btn-docs.has-docs:hover {
+            background-color: var(--intl-orange);
+            color: #FFFFFF;
+        }
+
+        .doc-dropzone {
+            border: 2px dashed #CBD5E1;
+            border-radius: var(--radius-md);
+            padding: 0.7rem 0.9rem;
+            background-color: #F8FAFC;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        .doc-dropzone:hover, .doc-dropzone.drag-over {
+            border-color: var(--intl-orange);
+            background-color: var(--intl-orange-light);
+        }
+
+        .doc-chip-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.45rem;
+        }
+
+        .doc-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background-color: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        /* VISOR DE DOCUMENTOS CÓMODO Y AMPLIO */
+        .viewer-modal-card {
+            background-color: #FFFFFF;
+            border-radius: var(--radius-lg);
+            max-width: 1180px;
+            width: 96vw;
+            height: 88vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border-top: 4px solid var(--intl-orange);
+        }
+
+        .viewer-workspace {
+            display: grid;
+            grid-template-columns: 290px 1fr;
+            flex: 1;
+            min-height: 0;
+            background-color: #F1F5F9;
+        }
+
+        .viewer-sidebar {
+            background-color: #FFFFFF;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .viewer-doc-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.65rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .viewer-doc-item {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.6rem 0.7rem;
+            background-color: #FAFBFC;
+            cursor: pointer;
+            transition: all 0.14s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .viewer-doc-item:hover {
+            border-color: var(--intl-orange);
+            background-color: #FFFFFF;
+        }
+
+        .viewer-doc-item.active {
+            border: 2px solid var(--intl-orange);
+            background-color: var(--intl-orange-light);
+        }
+
+        .viewer-stage {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            background-color: #1E293B;
+        }
+
+        .viewer-toolbar {
+            background-color: #0F172A;
+            color: #F8FAFC;
+            padding: 0.55rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #334155;
+            font-size: 0.78rem;
+        }
+
+        .viewer-canvas {
+            flex: 1;
+            overflow: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+        }
+
+        .viewer-canvas iframe,
+        .viewer-canvas embed {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 6px;
+            background-color: #FFFFFF;
+        }
+
+        .viewer-text-reader {
+            width: 100%;
+            height: 100%;
+            background-color: #FFFFFF;
+            color: #0F172A;
+            padding: 1.25rem;
+            border-radius: 8px;
+            overflow: auto;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.82rem;
+            white-space: pre-wrap;
+            line-height: 1.5;
+            align-self: stretch;
+        }
+
+        @media (max-width: 820px) {
+            .viewer-workspace {
+                grid-template-columns: 1fr;
+                grid-template-rows: 175px 1fr;
+            }
+            .viewer-sidebar {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+        }
+
+        /* GUÍA OPERATIVA COLAPSABLE */
+        .guide-section {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .guide-header {
+            padding: 0.9rem 1.2rem;
+            background: linear-gradient(90deg, var(--bg-header) 0%, var(--bg-header-deep) 100%);
+            border-bottom: 3px solid var(--intl-orange);
+            color: #FFFFFF;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .guide-content {
+            padding: 1.15rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1rem;
+            background-color: #FFFFFF;
+        }
+
+        .guide-box {
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--navy);
+            border-radius: var(--radius-md);
+            padding: 0.9rem;
+            background-color: #FAFBFC;
+            font-size: 0.8rem;
+        }
+
+        .guide-box h4 {
+            color: var(--navy);
+            font-size: 0.86rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .guide-box ul {
+            padding-left: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            color: var(--text-muted);
+        }
+
+        /* MODALES Y NOTIFICACIONES TOAST */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(11, 31, 58, 0.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 500;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background-color: #FFFFFF;
+            border-radius: var(--radius-lg);
+            max-width: 680px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            border-top: 4px solid var(--intl-orange);
+        }
+
+        .modal-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-body {
+            padding: 1.15rem 1.25rem;
+        }
+
+        .modal-footer {
+            padding: 0.85rem 1.25rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+            background-color: #F8FAFC;
+        }
+
+        .toast-container {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            z-index: 900;
+        }
+
+        .toast {
+            background-color: var(--bg-header-deep);
+            color: #FFFFFF;
+            padding: 0.7rem 1rem;
+            border-radius: var(--radius-md);
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            border-left: 4px solid var(--intl-orange);
+            animation: slideIn 0.2s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(25px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            background-color: #FFFFFF;
+            margin-top: 1.5rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            border: 1px dashed #CBD5E1;
+            border-radius: var(--radius-md);
+            background-color: rgba(255, 255, 255, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .kanban-grid {
+                grid-template-columns: 1fr;
+            }
+            header {
+                padding: 0.75rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO CORPORATIVO INTERNATIONAL MOTORS -->
+    <header>
+        <div class="header-container">
+            <div class="brand-box">
+                <div class="intl-logo-lockup" title="International Motors">
+                    <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                        <path d="M18 2L34 18L18 34L2 18L18 2Z" fill="#FF5A00"/>
+                        <path d="M18 6.8L29.2 18L18 29.2L6.8 18L18 6.8Z" fill="#0B1F3A"/>
+                        <path d="M16.1 11.2H19.9V24.8H16.1V11.2Z" fill="#FF5A00"/>
+                    </svg>
+                    <div class="intl-wordmark">
+                        INTERNATIONAL
+                        <span>MOTORS • EAP</span>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="brand-title">
+                        <span>Portal Operativo - Equipo Fer</span>
+                    </div>
+                    <div class="brand-sub" id="headerDate">Cuentas por Pagar & Control de Inventarios</div>
+                </div>
+            </div>
+
+            <!-- SELECTOR DE ROLES DEL EQUIPO -->
+            <div class="profile-switcher" role="tablist" aria-label="Selector de Usuario">
+                <button class="profile-btn active" data-role="Fer" onclick="switchRole('Fer')">
+                    <span class="role-dot" style="background-color: #FFFFFF;"></span>
+                    Fer (Supervisora)
+                </button>
+                <button class="profile-btn" data-role="Diego" onclick="switchRole('Diego')">
+                    <span class="role-dot" style="background-color: #38BDF8;"></span>
+                    Diego
+                </button>
+                <button class="profile-btn" data-role="Arleth" onclick="switchRole('Arleth')">
+                    <span class="role-dot" style="background-color: #FB7185;"></span>
+                    Arleth
+                </button>
+                <button class="profile-btn" data-role="Dayana" onclick="switchRole('Dayana')">
+                    <span class="role-dot" style="background-color: #34D399;"></span>
+                    Dayana
+                </button>
+            </div>
+
+            <!-- ACCIONES RÁPIDAS -->
+            <div class="header-actions">
+                <button class="btn btn-demo" onclick="loadDemoData(true)" title="Cargar casos de ejemplo">
+                    Cargar Demo Equipo
+                </button>
+                <button class="btn btn-header" onclick="exportCSV()" title="Descargar reporte en Excel CSV">
+                    Exportar CSV
+                </button>
+                <button class="btn btn-header" onclick="toggleGuide()" title="Abrir manual operativo">
+                    Guía Operativa
+                </button>
+                <button class="btn btn-danger-soft" onclick="openConfirmClear()" title="Limpiar tablero">
+                    Limpiar Todo
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- BANNER DE ALERTAS URGENTES (MARTHA PAYNE & CREDIT HOLD) -->
+        <div id="urgentBanner" class="urgent-banner" style="display: none;">
+            <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+                <span class="urgent-pulse"></span>
+                <strong>Atención Prioritaria Activa:</strong>
+                <span id="urgentBannerText">Tienes casos urgentes pendientes.</span>
+            </div>
+            <button class="btn btn-primary" style="font-size: 0.74rem; padding: 4px 10px;" onclick="openUrgentSummary()">
+                Ver Urgentes
+            </button>
+        </div>
+
+        <!-- PANEL DE 3 KPIs OPERATIVOS -->
+        <section class="kpi-grid" aria-label="Indicadores Clave de Desempeño">
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span class="kpi-title" id="kpi1Label">1. Avance del Día (Bandeja Limpia)</span>
+                    <span class="kpi-badge" style="background-color: var(--intl-orange-light); color: var(--intl-orange);" id="kpi1Badge">0%</span>
+                </div>
+                <div class="kpi-main-row">
+                    <div class="kpi-number" id="kpi1Value">0 / 0</div>
+                    <div class="kpi-subtext">Casos cerrados hoy</div>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="kpi1Bar" style="width: 0%; background-color: var(--intl-orange);"></div>
+                </div>
+            </div>
+
+            <div class="kpi-card" style="border-top-color: var(--navy);">
+                <div class="kpi-header">
+                    <span class="kpi-title" id="kpi2Label">2. En Investigación ("En el Aire")</span>
+                    <span class="kpi-badge" style="background-color: var(--navy-light); color: var(--navy);" id="kpi2Badge">Activos</span>
+                </div>
+                <div class="kpi-main-row">
+                    <div class="kpi-number" id="kpi2Value">0</div>
+                    <div class="kpi-subtext" id="kpi2Breakdown">0 Logística • 0 Firmas/ASN</div>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="kpi2Bar" style="width: 0%; background-color: var(--navy);"></div>
+                </div>
+            </div>
+
+            <div class="kpi-card" style="border-top-color: var(--emerald);">
+                <div class="kpi-header">
+                    <span class="kpi-title" id="kpi3Label">3. Efectividad Sin Rebote</span>
+                    <span class="kpi-badge" style="background-color: var(--emerald-light); color: var(--emerald);" id="kpi3Badge">100%</span>
+                </div>
+                <div class="kpi-main-row">
+                    <div class="kpi-number" id="kpi3Value">100%</div>
+                    <div class="kpi-subtext" id="kpi3Sub">0 rebotes registrados</div>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="kpi3Bar" style="width: 100%; background-color: var(--emerald);"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TARJETAS DE SUPERVISIÓN DE EQUIPO (VISIBLE EN ROL FER) -->
+        <section id="teamOverviewSection" class="team-section">
+            <div class="section-heading">
+                <h2>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <span>Desempeño por Analista (Haz clic en una tarjeta para filtrar)</span>
+                </h2>
+                <button id="clearMemberFilterBtn" class="btn btn-outline" style="display: none; font-size: 0.74rem;" onclick="setMemberFilter(null)">
+                    Ver Todo el Equipo
+                </button>
+            </div>
+            <div class="team-grid" id="teamCardsContainer"></div>
+        </section>
+
+        <!-- RADAR DE CASOS ACTIVOS / ANTI-DUPLICADOS -->
+        <section class="radar-card" aria-label="Radar de Casos Activos y Anti-Duplicados">
+            <div class="radar-top-bar">
+                <div>
+                    <h2 style="font-size: 0.92rem; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 0.45rem;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5A00" stroke-width="2.3">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <span>Radar de Casos Activos / Anti-Duplicados (Quién Trabaja Qué)</span>
+                    </h2>
+                    <div style="font-size: 0.74rem; color: var(--text-muted); margin-top: 2px;">
+                        Verifica al instante si una Factura, ASN o Número de Parte ya está en proceso antes de abrir un caso nuevo.
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; min-width: 240px; flex: 1; max-width: 420px;">
+                    <input type="text" id="radarSearchInput" class="input-control" placeholder="Buscar Factura, ASN, Parte o Responsable..." oninput="renderRadar()">
+                    <button type="button" class="btn btn-outline" style="font-size: 0.74rem;" onclick="clearRadarSearch()">Limpiar</button>
+                </div>
+            </div>
+
+            <div id="radarOwnerSummary" class="radar-pills-row"></div>
+            <div id="radarResultsBox"></div>
+        </section>
+
+        <!-- FORMULARIO DE ALTA RÁPIDA (TODOS LOS CAMPOS OPCIONALES) -->
+        <section class="form-card" aria-label="Registrar Nuevo Caso">
+            <div class="section-heading" style="margin-bottom: 0.75rem;">
+                <h2>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5A00" stroke-width="2.5">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>Registrar Nuevo Caso (Todos los campos son opcionales)</span>
+                </h2>
+            </div>
+            <form id="newCaseForm" onsubmit="handleCreateCase(event)" class="form-grid">
+                <div class="field-group">
+                    <label for="fAssignee">Responsable</label>
+                    <select id="fAssignee" class="input-control">
+                        <option value="Fer">Fer</option>
+                        <option value="Diego" selected>Diego</option>
+                        <option value="Arleth">Arleth</option>
+                        <option value="Dayana">Dayana</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="fUrgency">Prioridad / Urgencia</label>
+                    <select id="fUrgency" class="input-control">
+                        <option value="Normal">Normal</option>
+                        <option value="Martha Payne">Urgente: Martha Payne</option>
+                        <option value="Credit Hold">Urgente: Credit Hold</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="fSource">Source of Request</label>
+                    <select id="fSource" class="input-control">
+                        <option value="">-- Seleccionar --</option>
+                        <option value="ITT">ITT</option>
+                        <option value="Correo">Correo</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="fInvoice">Número de Factura</label>
+                    <input type="text" id="fInvoice" class="input-control" placeholder="Ej. FAC-90412" oninput="checkFormDuplicates('create')">
+                </div>
+
+                <div class="field-group">
+                    <label for="fVendorCode">Código de Proveedor</label>
+                    <input type="text" id="fVendorCode" class="input-control" placeholder="Ej. V-88421">
+                </div>
+
+                <div class="field-group">
+                    <label for="fVendorName">Nombre de Proveedor</label>
+                    <input type="text" id="fVendorName" class="input-control" placeholder="Ej. Cummins Brasil">
+                </div>
+
+                <div class="field-group">
+                    <label for="fLine">Línea</label>
+                    <select id="fLine" class="input-control">
+                        <option value="">-- Seleccionar --</option>
+                        <option value="Línea 11">Línea 11</option>
+                        <option value="Línea 65">Línea 65</option>
+                        <option value="Línea 16">Línea 16</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="fAsn">ASN</label>
+                    <input type="text" id="fAsn" class="input-control" placeholder="Ej. ASN-77410" oninput="checkFormDuplicates('create')">
+                </div>
+
+                <div class="field-group">
+                    <label for="fPartNumber">Número de Parte</label>
+                    <input type="text" id="fPartNumber" class="input-control" placeholder="Ej. 4384512RX" oninput="checkFormDuplicates('create')">
+                </div>
+
+                <div class="field-group">
+                    <label for="fQty">Cantidad de Partes</label>
+                    <input type="number" id="fQty" class="input-control" placeholder="Ej. 12">
+                </div>
+
+                <div class="field-group">
+                    <label for="fAmount">Cantidad $</label>
+                    <input type="number" step="0.01" id="fAmount" class="input-control" placeholder="Ej. 14500.00">
+                </div>
+
+                <div class="field-group">
+                    <label for="fStatus">Estatus Operativo</label>
+                    <select id="fStatus" class="input-control">
+                        <option value="En Revisión BaaN 4420/4510">En Revisión BaaN 4420/4510</option>
+                        <option value="Rastreo Logístico Buckland/Ryder/Expeditors">Rastreo Logístico Buckland/Ryder/Expeditors</option>
+                        <option value="Esperando Conteo CXP">Esperando Conteo CXP</option>
+                        <option value="Esperando Aprobación Sofía Arrambide">Esperando Aprobación Sofía Arrambide</option>
+                        <option value="Firma Carátula / Edgar Flores">Firma Carátula / Edgar Flores</option>
+                        <option value="Pendiente ASN Cummins">Pendiente ASN Cummins</option>
+                    </select>
+                </div>
+
+                <div class="field-group" style="grid-column: 1 / -1;">
+                    <label>Documentos / Soportes del Caso (Opcional: Factura PDF, POD, Captura BaaN, etc.)</label>
+                    <div class="doc-dropzone" id="createDropzone" onclick="document.getElementById('fDocsInput').click()"
+                         ondragover="handleZoneDragOver(event, 'createDropzone')"
+                         ondragleave="handleZoneDragLeave('createDropzone')"
+                         ondrop="handleCreateFilesDrop(event)">
+                        <div style="display: flex; align-items: center; gap: 0.55rem; font-size: 0.8rem; color: var(--navy);">
+                            <span style="font-size: 1.1rem;">📎</span>
+                            <span><strong>Haz clic para adjuntar archivos</strong> o arrástralos aquí (PDF, PNG, JPG, CSV, TXT)</span>
+                        </div>
+                        <span class="btn btn-outline" style="font-size: 0.74rem; padding: 3px 9px;">Seleccionar Archivos</span>
+                        <input type="file" id="fDocsInput" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.csv,.html,.xml" style="display: none;" onchange="handleCreateFilesSelect(event)">
+                    </div>
+                    <div id="createPendingDocsList" class="doc-chip-list"></div>
+                </div>
+
+                <div class="field-group">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.55rem 1rem; font-weight: 700;">
+                        + Agregar Caso
+                    </button>
+                </div>
+            </form>
+
+            <div id="createDupAlert" class="dup-alert-box" style="display: none;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+                    <strong>Coincidencia detectada: Este registro ya figura en el tablero</strong>
+                    <label style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.74rem; font-weight: 700; cursor: pointer;">
+                        <input type="checkbox" id="createDupOverride">
+                        <span>Confirmar registro intencional (ej. distinta línea o parcialidad)</span>
+                    </label>
+                </div>
+                <div id="createDupMatches"></div>
+            </div>
+        </section>
+
+        <!-- TABLERO KANBAN DE 2 COLUMNAS -->
+        <section class="kanban-grid" aria-label="Tablero de Casos">
+            <div class="kanban-column">
+                <div class="column-header">
+                    <div class="column-title">
+                        <span>En Proceso (Pendientes)</span>
+                    </div>
+                    <span class="count-pill" style="background-color: var(--intl-orange);" id="pendingCount">0</span>
+                </div>
+                <div id="pendingList" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
+            </div>
+
+            <div class="kanban-column">
+                <div class="column-header">
+                    <div class="column-title" style="color: var(--emerald);">
+                        <span>Finalizados Hoy</span>
+                    </div>
+                    <span class="count-pill" style="background-color: var(--emerald);" id="completedCount">0</span>
+                </div>
+                <div id="completedList" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
+            </div>
+        </section>
+
+        <!-- GUÍA OPERATIVA INTEGRADA -->
+        <section class="guide-section">
+            <div class="guide-header" onclick="toggleGuide()">
+                <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 0.9rem;">
+                    <span>Guía Operativa Rápida (Sesiones BaaN • Cummins Brasil • Almacén CXP)</span>
+                </div>
+                <span id="guideToggleLabel" style="font-size: 0.75rem; font-weight: 700; background: rgba(255,255,255,0.16); padding: 3px 9px; border-radius: 4px;">
+                    Mostrar / Ocultar
+                </span>
+            </div>
+            <div id="guideBody" class="guide-content" style="display: none;">
+                <div class="guide-box">
+                    <h4>1. Sesiones BaaN Clave</h4>
+                    <ul>
+                        <li><strong>4420:</strong> Búsqueda inicial de recibos por patrón de ASN, número de parte, cantidad y fecha.</li>
+                        <li><strong>4510:</strong> Búsqueda complementaria cuando solo aparece parcial el material en 4420.</li>
+                        <li><strong>4531:</strong> Consulta de número de PO para trámite de reversas (Ordenar por recibo &rarr; PO &rarr; Forma 2).</li>
+                        <li><strong>4210 / 4220:</strong> Ejecución de movimientos y aplicación de reversas aprobadas.</li>
+                    </ul>
+                </div>
+
+                <div class="guide-box" style="border-top-color: var(--intl-orange);">
+                    <h4>2. Reglas Cummins Brasil & Martha Payne</h4>
+                    <ul>
+                        <li><strong>Contactos:</strong> Hannah Wever solicita pagos; <strong>Martha Payne</strong> programa pago directo (<strong>sin IBM</strong>).</li>
+                        <li><strong>Prioridad Máxima:</strong> A Martha Payne se le responde <strong>al momento</strong>, sin peros. Solo recibir <strong>Línea 011</strong>.</li>
+                        <li><strong>Escenario 1:</strong> Cummins envió motores pero <strong>no posteó ASN</strong> en BaaN (pedir ASN).</li>
+                        <li><strong>Escenario 2:</strong> ASN posteado y recibido en Expeditors (caso ideal, pasar recibo).</li>
+                        <li><strong>Escenario 3:</strong> ASN posteado pero <strong>sin recibir en Expeditors</strong> (rastrear embarque).</li>
+                    </ul>
+                </div>
+
+                <div class="guide-box" style="border-top-color: var(--emerald);">
+                    <h4>3. Inventarios CXP, Ajustes y Reversas</h4>
+                    <ul>
+                        <li><strong>Almacén CXP No Neteable:</strong> El query semanal debe cerrar en <strong>$0</strong>.</li>
+                        <li><strong>Sin Excedentes:</strong> Registrar en Excel <em>Casos del Mes</em> &rarr; Aprobación <strong>Sofía Arrambide</strong> &rarr; Recibo a IBM &rarr; Carátula <strong>RECIBO-AJUSTE</strong> con <strong>signo negativo</strong> &rarr; Entrega física a <strong>Edgar Flores</strong>.</li>
+                        <li><strong>Reversas:</strong> Generan nota de débito al proveedor cuando material pagado al 100% llega con faltante físico.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL EDITAR / ACTUALIZAR CASO -->
+    <div id="editModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="editModalTitle" style="font-size: 1rem; font-weight: 800; color: var(--navy);">Editar / Actualizar Caso</h3>
+                <button class="btn btn-outline" style="padding: 3px 8px;" onclick="closeEditModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="editCaseForm" onsubmit="saveEditedCase(event)" class="form-grid">
+                    <input type="hidden" id="eId">
+
+                    <div class="field-group">
+                        <label for="eAssignee">Responsable</label>
+                        <select id="eAssignee" class="input-control">
+                            <option value="Fer">Fer</option>
+                            <option value="Diego">Diego</option>
+                            <option value="Arleth">Arleth</option>
+                            <option value="Dayana">Dayana</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="eUrgency">Prioridad / Urgencia</label>
+                        <select id="eUrgency" class="input-control">
+                            <option value="Normal">Normal</option>
+                            <option value="Martha Payne">Urgente: Martha Payne</option>
+                            <option value="Credit Hold">Urgente: Credit Hold</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="eSource">Source of Request</label>
+                        <select id="eSource" class="input-control">
+                            <option value="">-- Sin especificar --</option>
+                            <option value="ITT">ITT</option>
+                            <option value="Correo">Correo</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="eInvoice">Número de Factura</label>
+                        <input type="text" id="eInvoice" class="input-control" oninput="checkFormDuplicates('edit')">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="eVendorCode">Código de Proveedor</label>
+                        <input type="text" id="eVendorCode" class="input-control">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="eVendorName">Nombre de Proveedor</label>
+                        <input type="text" id="eVendorName" class="input-control">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="eLine">Línea</label>
+                        <select id="eLine" class="input-control">
+                            <option value="">-- Sin especificar --</option>
+                            <option value="Línea 11">Línea 11</option>
+                            <option value="Línea 65">Línea 65</option>
+                            <option value="Línea 16">Línea 16</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="eAsn">ASN</label>
+                        <input type="text" id="eAsn" class="input-control" oninput="checkFormDuplicates('edit')">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="ePartNumber">Número de Parte</label>
+                        <input type="text" id="ePartNumber" class="input-control" oninput="checkFormDuplicates('edit')">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="eQty">Cantidad de Partes</label>
+                        <input type="number" id="eQty" class="input-control">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="eAmount">Cantidad $</label>
+                        <input type="number" step="0.01" id="eAmount" class="input-control">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="eStatus">Estatus Operativo</label>
+                        <select id="eStatus" class="input-control">
+                            <option value="En Revisión BaaN 4420/4510">En Revisión BaaN 4420/4510</option>
+                            <option value="Rastreo Logístico Buckland/Ryder/Expeditors">Rastreo Logístico Buckland/Ryder/Expeditors</option>
+                            <option value="Esperando Conteo CXP">Esperando Conteo CXP</option>
+                            <option value="Esperando Aprobación Sofía Arrambide">Esperando Aprobación Sofía Arrambide</option>
+                            <option value="Firma Carátula / Edgar Flores">Firma Carátula / Edgar Flores</option>
+                            <option value="Pendiente ASN Cummins">Pendiente ASN Cummins</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group" style="grid-column: 1 / -1; margin-top: 0.35rem;">
+                        <label>Documentos Adjuntos de este Caso</label>
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 0.6rem 0.75rem; border-radius: var(--radius-sm);">
+                            <span id="editDocsSummary" style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">0 documento(s) adjunto(s)</span>
+                            <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+                                <button type="button" class="btn btn-docs" style="font-size: 0.74rem; padding: 4px 9px;" onclick="openViewerFromEdit()">
+                                    Abrir Visor
+                                </button>
+                                <button type="button" class="btn btn-navy" style="font-size: 0.74rem; padding: 4px 9px;" onclick="document.getElementById('eDocsInput').click()">
+                                    + Subir Documentos
+                                </button>
+                                <input type="file" id="eDocsInput" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.csv,.html,.xml" style="display: none;" onchange="handleEditFilesUpload(event)">
+                            </div>
+                        </div>
+                        <div id="editDocsChipList" class="doc-chip-list"></div>
+                    </div>
+                </form>
+
+                <div id="editDupAlert" class="dup-alert-box" style="display: none;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+                        <strong>Coincidencia con otro caso del equipo</strong>
+                        <label style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.74rem; font-weight: 700; cursor: pointer;">
+                            <input type="checkbox" id="editDupOverride">
+                            <span>Confirmar cambio intencional</span>
+                        </label>
+                    </div>
+                    <div id="editDupMatches"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeEditModal()">Cancelar</button>
+                <button type="submit" form="editCaseForm" class="btn btn-primary">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VISOR CÓMODO DE DOCUMENTOS DEL CASO -->
+    <div id="viewerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="viewerModalTitle">
+        <div class="viewer-modal-card">
+            <div class="modal-header" style="background: linear-gradient(90deg, var(--bg-header) 0%, var(--bg-header-deep) 100%); color: #FFFFFF;">
+                <div>
+                    <h3 id="viewerModalTitle" style="font-size: 1rem; font-weight: 800; color: #FFFFFF;">Visor de Documentos del Caso</h3>
+                    <div id="viewerModalSub" style="font-size: 0.74rem; color: #CBD5E1; margin-top: 2px;">Factura / ASN / Responsable</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <button type="button" class="btn btn-primary" style="font-size: 0.76rem;" onclick="document.getElementById('vDocsInput').click()">
+                        + Subir Más Documentos
+                    </button>
+                    <input type="file" id="vDocsInput" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.csv,.html,.xml" style="display: none;" onchange="handleViewerFilesUpload(event)">
+                    <button type="button" class="btn btn-header" style="padding: 4px 10px;" onclick="closeViewerModal()">✕ Cerrar</button>
+                </div>
+            </div>
+
+            <div class="viewer-workspace">
+                <aside class="viewer-sidebar">
+                    <div style="padding: 0.65rem 0.85rem; border-bottom: 1px solid var(--border-color); font-size: 0.74rem; font-weight: 800; color: var(--navy); text-transform: uppercase; display: flex; justify-content: space-between;">
+                        <span>Archivos del Caso</span>
+                        <span id="viewerDocCountBadge" style="color: var(--intl-orange);">0</span>
+                    </div>
+                    <div id="viewerDocList" class="viewer-doc-list"></div>
+                </aside>
+
+                <div class="viewer-stage">
+                    <div class="viewer-toolbar">
+                        <div id="viewerActiveFileInfo" style="font-weight: 700; color: #F8FAFC;">
+                            Selecciona o sube un documento para visualizarlo
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+                            <div id="viewerZoomControls" style="display: none; align-items: center; gap: 0.3rem; margin-right: 0.4rem;">
+                                <button type="button" class="btn btn-header" style="padding: 3px 8px; font-size: 0.72rem;" onclick="adjustViewerZoom(-0.2)">− Zoom</button>
+                                <span id="viewerZoomLabel" style="font-size: 0.72rem; min-width: 42px; text-align: center;">100%</span>
+                                <button type="button" class="btn btn-header" style="padding: 3px 8px; font-size: 0.72rem;" onclick="adjustViewerZoom(0.2)">+ Zoom</button>
+                                <button type="button" class="btn btn-header" style="padding: 3px 8px; font-size: 0.72rem;" onclick="resetViewerZoom()">Ajustar</button>
+                            </div>
+                            <button type="button" id="viewerDownloadBtn" class="btn btn-emerald" style="display: none; padding: 4px 9px; font-size: 0.73rem;" onclick="downloadActiveDoc()">
+                                ⬇ Descargar
+                            </button>
+                            <button type="button" id="viewerDeleteBtn" class="btn btn-danger-soft" style="display: none; padding: 4px 9px; font-size: 0.73rem;" onclick="deleteActiveDoc()">
+                                Eliminar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="viewerCanvas" class="viewer-canvas"
+                         ondragover="handleZoneDragOver(event, 'viewerCanvas')"
+                         ondragleave="handleZoneDragLeave('viewerCanvas')"
+                         ondrop="handleViewerFilesDrop(event)">
+                        <div style="text-align: center; color: #94A3B8; max-width: 380px;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📄</div>
+                            <div style="font-weight: 700; color: #E2E8F0; margin-bottom: 0.25rem;">Sin documentos adjuntos todavía</div>
+                            <div style="font-size: 0.78rem;">Haz clic en <strong>"+ Subir Más Documentos"</strong> o arrastra archivos PDF, imágenes o texto aquí para verlos cómodamente.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE RESUMEN URGENTES / CONFIRMACIÓN -->
+    <div id="infoModal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-card" style="max-width: 520px;">
+            <div class="modal-header">
+                <h3 id="infoModalTitle" style="font-size: 0.98rem; font-weight: 800; color: var(--navy);">Detalle</h3>
+                <button class="btn btn-outline" style="padding: 3px 8px;" onclick="closeInfoModal()">✕</button>
+            </div>
+            <div class="modal-body" id="infoModalBody" style="font-size: 0.84rem;"></div>
+            <div class="modal-footer" id="infoModalFooter">
+                <button class="btn btn-primary" onclick="closeInfoModal()">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <footer>
+        <strong style="color: var(--intl-orange);">INTERNATIONAL MOTORS</strong> • Portal Operativo EAP - Equipo Fer (Fer, Diego, Arleth y Dayana) | Sincronizado con Google Sheets
+    </footer>
+
+    <script>
+        const STORAGE_KEY = 'intl_motors_eap_equipo_fer_v2';
+        const SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyZLHgtC9LHIG1EBdmumWkAHTNGcNkxOFT9B9SOslfCk6n3-UsO3A5VegIiNOYzSL2jRw/exec';
+        const TEAM_MEMBERS = ['Fer', 'Diego', 'Arleth', 'Dayana'];
+        const MEMBER_COLORS = {
+            'Fer': '#0B1F3A',
+            'Diego': '#FF5A00',
+            'Arleth': '#1D4ED8',
+            'Dayana': '#059669'
+        };
+
+        const STATUS_OPTIONS = [
+            'En Revisión BaaN 4420/4510',
+            'Rastreo Logístico Buckland/Ryder/Expeditors',
+            'Esperando Conteo CXP',
+            'Esperando Aprobación Sofía Arrambide',
+            'Firma Carátula / Edgar Flores',
+            'Pendiente ASN Cummins'
+        ];
+
+        let state = {
+            currentRole: 'Fer',
+            memberFilter: null,
+            cases: []
+        };
+
+        let pendingCreateDocs = [];
+        let viewerState = {
+            caseId: null,
+            activeDocId: null,
+            zoom: 1
+        };
+
+        function createDemoSvgDataUrl(title, subtitle, lines) {
+            const rowsSvg = lines.map((line, idx) =>
+                `<text x="48" y="${175 + idx * 34}" font-family="Arial, sans-serif" font-size="16" fill="#1E293B">${line}</text>`
+            ).join('');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="820" height="560" viewBox="0 0 820 560">
+                <rect width="820" height="560" fill="#FFFFFF"/>
+                <rect x="24" y="24" width="772" height="512" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+                <rect x="24" y="24" width="772" height="78" rx="10" fill="#0B1F3A"/>
+                <rect x="24" y="96" width="772" height="6" fill="#FF5A00"/>
+                <text x="48" y="62" font-family="Arial, sans-serif" font-weight="bold" font-size="22" fill="#FFFFFF">${title}</text>
+                <text x="48" y="85" font-family="Arial, sans-serif" font-size="13" fill="#FFD3BA">${subtitle}</text>
+                ${rowsSvg}
+                <rect x="48" y="455" width="724" height="52" rx="6" fill="#FFF3EC" stroke="#FFD3BA"/>
+                <text x="64" y="486" font-family="Arial, sans-serif" font-weight="bold" font-size="14" fill="#C2410C">DOCUMENTO DE SOPORTE VERIFICADO • INTERNATIONAL MOTORS EAP</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        function getDefaultDemoCases() {
+            return [
+                {
+                    id: 'c-101',
+                    assignee: 'Diego',
+                    urgency: 'Martha Payne',
+                    source: 'Correo',
+                    invoice: 'CB-994120',
+                    vendorCode: 'V-30119',
+                    vendorName: 'Cummins Brasil (Hannah Wever)',
+                    line: 'Línea 11',
+                    asn: 'ASN-88412',
+                    partNumber: '4384512RX',
+                    qty: 8,
+                    amount: 42800.00,
+                    status: 'En Revisión BaaN 4420/4510',
+                    completed: false,
+                    rebound: false,
+                    createdAt: '08:15',
+                    documents: [
+                        {
+                            id: 'doc-demo-1',
+                            name: 'Factura_Cummins_CB-994120.svg',
+                            type: 'image/svg+xml',
+                            size: 2480,
+                            uploadedBy: 'Diego',
+                            uploadedAt: '08:16',
+                            dataUrl: createDemoSvgDataUrl(
+                                'COMMERCIAL INVOICE • CUMMINS BRASIL LTDA',
+                                'Folio: CB-994120 | Pago Directo (Martha Payne) | Línea 011',
+                                [
+                                    'Proveedor: V-30119 — Cummins Brasil Ltda (Guarulhos, SP)',
+                                    'ASN Asociado: ASN-88412 | Embarque Aéreo Expeditors',
+                                    'Número de Parte: 4384512RX — Motor ISX15 Reman',
+                                    'Cantidad Facturada: 8 Unidades | Precio Unitario: $5,350.00 USD',
+                                    'Importe Total Factura: $42,800.00 USD (Términos Pago Directo)',
+                                    'Validación EAP: Confirmar recibo completo en sesión BaaN 4420 / 4510.'
+                                ]
+                            )
+                        },
+                        {
+                            id: 'doc-demo-2',
+                            name: 'Captura_BaaN_4420_ASN-88412.svg',
+                            type: 'image/svg+xml',
+                            size: 2190,
+                            uploadedBy: 'Diego',
+                            uploadedAt: '08:22',
+                            dataUrl: createDemoSvgDataUrl(
+                                'SESIÓN BAAN 4420 — CONSULTA DE RECIBOS POR ASN',
+                                'Almacén Planta Escobedo • Línea 011 • Consulta Operativa',
+                                [
+                                    'Orden de Compra / PO: 450098124 | ASN: ASN-88412',
+                                    'Parte: 4384512RX | Cantidad ASN: 8 | Cantidad Recibida: 8',
+                                    'Estatus de Recepción: POSTEADO SIN DIFERENCIA EN CXP',
+                                    'Observación: Listo para enviar soporte de recibo a Martha Payne.'
+                                ]
+                            )
+                        }
+                    ]
+                },
+                {
+                    id: 'c-102',
+                    assignee: 'Arleth',
+                    urgency: 'Credit Hold',
+                    source: 'ITT',
+                    invoice: 'FAC-77210',
+                    vendorCode: 'V-11402',
+                    vendorName: 'Meritor Heavy Vehicle Systems',
+                    line: 'Línea 65',
+                    asn: 'ASN-66109',
+                    partNumber: 'A3297T1346',
+                    qty: 24,
+                    amount: 18950.50,
+                    status: 'Esperando Aprobación Sofía Arrambide',
+                    completed: false,
+                    rebound: false,
+                    createdAt: '08:40',
+                    documents: [
+                        {
+                            id: 'doc-demo-3',
+                            name: 'POD_Buckland_ASN-66109.svg',
+                            type: 'image/svg+xml',
+                            size: 2120,
+                            uploadedBy: 'Arleth',
+                            uploadedAt: '08:45',
+                            dataUrl: createDemoSvgDataUrl(
+                                'PROOF OF DELIVERY (POD) • BUCKLAND LOGISTICS',
+                                'Soporte de Cruce y Entrega • Factura FAC-77210',
+                                [
+                                    'Carrier / Agente Aduanal: Buckland Global Trade Services',
+                                    'ASN: ASN-66109 | Proveedor: V-11402 Meritor Heavy Vehicle Systems',
+                                    'Parte: A3297T1346 | Piezas Entregadas: 24 pzas | Monto: $18,950.50 USD',
+                                    'Estatus: Sello de recepción en rampa confirmado. Pendiente Vo.Bo. Sofía.'
+                                ]
+                            )
+                        }
+                    ]
+                },
+                {
+                    id: 'c-103',
+                    assignee: 'Dayana',
+                    urgency: 'Normal',
+                    source: 'ITT',
+                    invoice: 'INV-55401',
+                    vendorCode: 'V-20984',
+                    vendorName: 'Bendix Commercial Vehicle',
+                    line: 'Línea 16',
+                    asn: 'ASN-51902',
+                    partNumber: '802911',
+                    qty: 15,
+                    amount: 6420.00,
+                    status: 'Firma Carátula / Edgar Flores',
+                    completed: false,
+                    rebound: false,
+                    createdAt: '09:10',
+                    documents: []
+                },
+                {
+                    id: 'c-104',
+                    assignee: 'Diego',
+                    urgency: 'Normal',
+                    source: 'Correo',
+                    invoice: 'CB-99388',
+                    vendorCode: 'V-30119',
+                    vendorName: 'Cummins Brasil',
+                    line: 'Línea 11',
+                    asn: 'ASN-88105',
+                    partNumber: '5473190',
+                    qty: 4,
+                    amount: 21400.00,
+                    status: 'En Revisión BaaN 4420/4510',
+                    completed: true,
+                    rebound: false,
+                    createdAt: '07:50',
+                    documents: []
+                },
+                {
+                    id: 'c-105',
+                    assignee: 'Arleth',
+                    urgency: 'Normal',
+                    source: 'ITT',
+                    invoice: 'FAC-76901',
+                    vendorCode: 'V-44910',
+                    vendorName: 'Eaton Truck Components',
+                    line: 'Línea 65',
+                    asn: 'ASN-40219',
+                    partNumber: 'K-3492',
+                    qty: 10,
+                    amount: 5300.00,
+                    status: 'Esperando Conteo CXP',
+                    completed: true,
+                    rebound: false,
+                    createdAt: '08:05',
+                    documents: []
+                },
+                {
+                    id: 'c-106',
+                    assignee: 'Dayana',
+                    urgency: 'Martha Payne',
+                    source: 'Correo',
+                    invoice: 'CB-99402',
+                    vendorCode: 'V-30119',
+                    vendorName: 'Cummins Brasil',
+                    line: 'Línea 11',
+                    asn: 'ASN-88390',
+                    partNumber: '4955821',
+                    qty: 6,
+                    amount: 31200.00,
+                    status: 'Rastreo Logístico Buckland/Ryder/Expeditors',
+                    completed: true,
+                    rebound: false,
+                    createdAt: '08:25',
+                    documents: []
+                }
+            ];
+        }
+
+        function loadFromLocalStorageFallback() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        return parsed.map(c => ({
+                            ...c,
+                            completed: c.completed === true || String(c.completed).toLowerCase() === 'true',
+                            rebound: c.rebound === true || String(c.rebound).toLowerCase() === 'true',
+                            documents: Array.isArray(c.documents) ? c.documents : []
+                        }));
+                    }
+                }
+            } catch (e) {}
+            return getDefaultDemoCases();
+        }
+
+        async function initApp() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateStr = now.toLocaleDateString('es-MX', options);
+            document.getElementById('headerDate').textContent =
+                dateStr.charAt(0).toUpperCase() + dateStr.slice(1) + ' • Operación EAP';
+
+            state.cases = loadFromLocalStorageFallback();
+            renderAll();
+
+            if (!SHEETS_WEB_APP_URL) return;
+
+            try {
+                const res = await fetch(SHEETS_WEB_APP_URL, { cache: 'no-store' });
+                if (!res.ok) throw new Error('Respuesta no OK');
+                const data = await res.json();
+                if (data && Array.isArray(data.cases)) {
+                    state.cases = data.cases.map(c => ({
+                        ...c,
+                        completed: c.completed === true || String(c.completed).toLowerCase() === 'true',
+                        rebound: c.rebound === true || String(c.rebound).toLowerCase() === 'true',
+                        documents: Array.isArray(c.documents) ? c.documents : []
+                    }));
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cases));
+                    renderAll();
+                }
+            } catch (err) {
+                showToast('Modo local activo: no se pudo sincronizar con Google Sheets');
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cases));
+            } catch (e) {
+                showToast('Aviso: Límite de almacenamiento local alcanzado; sincronizando con la hoja.');
+            }
+
+            if (!SHEETS_WEB_APP_URL) return;
+
+            const cleanCasesForSheet = state.cases.map(({ documents, ...rest }) => rest);
+
+            fetch(SHEETS_WEB_APP_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    action: 'syncAll',
+                    cases: cleanCasesForSheet
+                })
+            }).catch(() => {
+                showToast('No se pudo enviar el cambio a Google Sheets');
+            });
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toastContainer');
+            const el = document.createElement('div');
+            el.className = 'toast';
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => el.remove(), 260);
+            }, 2800);
+        }
+
+        function switchRole(role) {
+            state.currentRole = role;
+            state.memberFilter = null;
+
+            document.querySelectorAll('.profile-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.role === role);
+            });
+
+            document.getElementById('fAssignee').value = role;
+
+            renderAll();
+            showToast(`Vista cambiada a: ${role === 'Fer' ? 'Fer (Supervisora)' : role}`);
+        }
+
+        function setMemberFilter(member) {
+            state.memberFilter = (state.memberFilter === member) ? null : member;
+            renderAll();
+        }
+
+        function getVisibleCases() {
+            if (state.currentRole !== 'Fer') {
+                return state.cases.filter(c => c.assignee === state.currentRole);
+            }
+            if (state.memberFilter) {
+                return state.cases.filter(c => c.assignee === state.memberFilter);
+            }
+            return state.cases;
+        }
+
+        function renderAll() {
+            const visible = getVisibleCases();
+            const pending = visible.filter(c => !c.completed);
+            const completed = visible.filter(c => c.completed);
+
+            const urgencyWeight = { 'Martha Payne': 1, 'Credit Hold': 2, 'Normal': 3 };
+            pending.sort((a, b) => (urgencyWeight[a.urgency] || 3) - (urgencyWeight[b.urgency] || 3));
+
+            renderKPIs(visible, pending, completed);
+            renderUrgentBanner(pending);
+            renderTeamOverview();
+            renderRadar();
+            renderKanban(pending, completed);
+        }
+
+        function renderKPIs(visible, pending, completed) {
+            const total = visible.length;
+            const compCount = completed.length;
+            const pctComplete = total > 0 ? Math.round((compCount / total) * 100) : 0;
+
+            const scopeText = state.currentRole === 'Fer'
+                ? (state.memberFilter ? `(${state.memberFilter})` : '(Equipo)')
+                : `(${state.currentRole})`;
+
+            document.getElementById('kpi1Label').textContent = `1. Bandeja Limpia ${scopeText}`;
+            document.getElementById('kpi1Badge').textContent = `${pctComplete}%`;
+            document.getElementById('kpi1Value').textContent = `${compCount} / ${total}`;
+            document.getElementById('kpi1Bar').style.width = `${pctComplete}%`;
+
+            const logisticsCount = pending.filter(c =>
+                c.status.includes('Rastreo') || c.status.includes('Conteo')
+            ).length;
+            const approvalsCount = pending.length - logisticsCount;
+            const pctPending = total > 0 ? Math.round((pending.length / total) * 100) : 0;
+
+            document.getElementById('kpi2Label').textContent = `2. En el Aire (Investigación) ${scopeText}`;
+            document.getElementById('kpi2Value').textContent = `${pending.length}`;
+            document.getElementById('kpi2Breakdown').textContent = `${logisticsCount} Logística/CXP • ${approvalsCount} Firmas/BaaN`;
+            document.getElementById('kpi2Bar').style.width = `${pctPending}%`;
+
+            const rebounds = visible.filter(c => c.rebound).length;
+            const cleanRate = total > 0 ? Math.max(0, Math.round(((total - rebounds) / total) * 100)) : 100;
+
+            document.getElementById('kpi3Label').textContent = `3. Cierre a la Primera ${scopeText}`;
+            document.getElementById('kpi3Badge').textContent = `${cleanRate}%`;
+            document.getElementById('kpi3Value').textContent = `${cleanRate}%`;
+            document.getElementById('kpi3Sub').textContent = `${rebounds} rebote(s) registrado(s)`;
+            document.getElementById('kpi3Bar').style.width = `${cleanRate}%`;
+        }
+
+        function renderUrgentBanner(pending) {
+            const banner = document.getElementById('urgentBanner');
+            const marthaCount = pending.filter(c => c.urgency === 'Martha Payne').length;
+            const creditCount = pending.filter(c => c.urgency === 'Credit Hold').length;
+
+            if (marthaCount === 0 && creditCount === 0) {
+                banner.style.display = 'none';
+                return;
+            }
+
+            banner.style.display = 'flex';
+            const parts = [];
+            if (marthaCount > 0) parts.push(`${marthaCount} Urgente Martha Payne (Pago Directo)`);
+            if (creditCount > 0) parts.push(`${creditCount} Urgente Credit Hold`);
+            document.getElementById('urgentBannerText').textContent = parts.join('  |  ');
+        }
+
+        function renderTeamOverview() {
+            const sec = document.getElementById('teamOverviewSection');
+            if (state.currentRole !== 'Fer') {
+                sec.style.display = 'none';
+                return;
+            }
+            sec.style.display = 'block';
+
+            const clearBtn = document.getElementById('clearMemberFilterBtn');
+            clearBtn.style.display = state.memberFilter ? 'inline-flex' : 'none';
+
+            const analysts = ['Diego', 'Arleth', 'Dayana'];
+            const container = document.getElementById('teamCardsContainer');
+            container.innerHTML = analysts.map(member => {
+                const mCases = state.cases.filter(c => c.assignee === member);
+                const mDone = mCases.filter(c => c.completed).length;
+                const mPend = mCases.length - mDone;
+                const mRebounds = mCases.filter(c => c.rebound).length;
+                const pct = mCases.length > 0 ? Math.round((mDone / mCases.length) * 100) : 0;
+                const firstPassPct = mCases.length > 0 ? Math.max(0, Math.round(((mCases.length - mRebounds) / mCases.length) * 100)) : 100;
+                const isSelected = state.memberFilter === member;
+
+                return `
+                    <div class="member-card ${isSelected ? 'selected-filter' : ''}" onclick="setMemberFilter('${member}')">
+                        <div class="member-top">
+                            <div class="member-identity">
+                                <div class="avatar" style="background-color: ${MEMBER_COLORS[member]};">${member.charAt(0)}</div>
+                                <div>
+                                    <div style="font-weight: 800; font-size: 0.9rem;">${member}</div>
+                                    <div style="font-size: 0.72rem; color: var(--text-muted);">Analista EAP • 1ra: ${firstPassPct}%</div>
+                                </div>
+                            </div>
+                            <span style="font-weight: 800; font-size: 0.85rem; color: var(--navy);">${pct}%</span>
+                        </div>
+                        <div class="member-stats-row">
+                            <span>Pendientes: <strong>${mPend}</strong></span>
+                            <span>Finalizados: <strong style="color: var(--emerald);">${mDone}</strong></span>
+                            <span>Total: <strong>${mCases.length}</strong></span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: ${pct}%; background-color: ${MEMBER_COLORS[member]};"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function formatCurrency(val) {
+            if (val === '' || val === null || val === undefined || isNaN(Number(val))) return '-';
+            return Number(val).toLocaleString('es-MX', { style: 'currency', currency: 'USD' });
+        }
+
+        function renderKanban(pending, completed) {
+            document.getElementById('pendingCount').textContent = pending.length;
+            document.getElementById('completedCount').textContent = completed.length;
+
+            const pendingList = document.getElementById('pendingList');
+            const completedList = document.getElementById('completedList');
+
+            pendingList.innerHTML = pending.length
+                ? pending.map(c => buildCaseCardHTML(c)).join('')
+                : `<div class="empty-state">No hay casos pendientes en esta vista. ¡Bandeja limpia!</div>`;
+
+            completedList.innerHTML = completed.length
+                ? completed.map(c => buildCaseCardHTML(c)).join('')
+                : `<div class="empty-state">Aún no hay casos finalizados hoy en esta vista.</div>`;
+        }
+
+        function buildCaseCardHTML(c) {
+            let cardClass = 'case-card';
+            if (c.completed) cardClass += ' completed-card';
+            else if (c.urgency === 'Martha Payne') cardClass += ' urgent-martha';
+            else if (c.urgency === 'Credit Hold') cardClass += ' urgent-credithold';
+
+            const urgencyBadge = c.urgency === 'Martha Payne'
+                ? `<span class="tag tag-martha">URGENTE: MARTHA PAYNE</span>`
+                : (c.urgency === 'Credit Hold'
+                    ? `<span class="tag tag-credithold">URGENTE: CREDIT HOLD</span>`
+                    : '');
+
+            const workBadge = !c.completed
+                ? `<span class="tag tag-in-progress">YA EN PROCESO • ${escapeHTML(c.assignee || 'Diego')}</span>`
+                : `<span class="tag tag-completed-dup">CERRADO POR ${escapeHTML(c.assignee || 'Diego')}</span>`;
+
+            const sourceBadge = c.source ? `<span class="tag tag-source">${escapeHTML(c.source)}</span>` : '';
+            const lineBadge = c.line ? `<span class="tag tag-line">${escapeHTML(c.line)}</span>` : '';
+
+            const titleText = c.invoice
+                ? `Factura: ${escapeHTML(c.invoice)}`
+                : (c.asn ? `ASN: ${escapeHTML(c.asn)}` : 'Caso sin folio de factura');
+
+            const subVendor = [c.vendorCode, c.vendorName].filter(Boolean).map(escapeHTML).join(' • ') || 'Proveedor sin especificar';
+
+            const statusDropdown = STATUS_OPTIONS.map(st =>
+                `<option value="${escapeHTML(st)}" ${c.status === st ? 'selected' : ''}>${escapeHTML(st)}</option>`
+            ).join('');
+
+            return `
+                <article id="card-${c.id}" class="${cardClass}">
+                    <div class="case-top-row">
+                        <div class="badges-row">
+                            ${urgencyBadge}
+                            ${workBadge}
+                            <span class="tag tag-owner">${escapeHTML(c.assignee || 'Diego')}</span>
+                            ${sourceBadge}
+                            ${lineBadge}
+                        </div>
+                        <span style="font-size: 0.7rem; color: var(--text-light);">${escapeHTML(c.createdAt || '')}</span>
+                    </div>
+
+                    <div>
+                        <div class="case-title-line">${titleText}</div>
+                        <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">${subVendor}</div>
+                    </div>
+
+                    <div class="case-meta-grid">
+                        <div class="meta-item">
+                            <span>ASN</span>
+                            <strong>${escapeHTML(c.asn || '-')}</strong>
+                        </div>
+                        <div class="meta-item">
+                            <span>No. Parte</span>
+                            <strong>${escapeHTML(c.partNumber || '-')}</strong>
+                        </div>
+                        <div class="meta-item">
+                            <span>Cant. Partes</span>
+                            <strong>${c.qty !== '' && c.qty !== null && c.qty !== undefined ? escapeHTML(String(c.qty)) : '-'}</strong>
+                        </div>
+                        <div class="meta-item">
+                            <span>Monto $</span>
+                            <strong>${formatCurrency(c.amount)}</strong>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label style="font-size: 0.68rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Estatus Operativo:</label>
+                        <select class="input-control" style="margin-top: 2px; font-size: 0.78rem; padding: 0.35rem 0.5rem;" onchange="updateCaseStatus('${c.id}', this.value)">
+                            ${statusDropdown}
+                        </select>
+                    </div>
+
+                    <div class="case-actions-row">
+                        <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+                            <button class="btn btn-docs ${(c.documents && c.documents.length > 0) ? 'has-docs' : ''}" style="font-size: 0.73rem; padding: 4px 8px;" onclick="openViewerModal('${c.id}')" title="Ver o subir documentos del caso">
+                                📎 Docs (${(c.documents && c.documents.length) ? c.documents.length : 0})
+                            </button>
+                            <button class="btn btn-outline" style="font-size: 0.73rem; padding: 4px 8px;" onclick="openEditModal('${c.id}')">
+                                Editar / Actualizar
+                            </button>
+                            <button class="btn ${c.rebound ? 'btn-rebound-active' : 'btn-outline'}" style="font-size: 0.73rem; padding: 4px 8px;" onclick="toggleRebound('${c.id}')">
+                                ${c.rebound ? 'Con Rebote' : 'Sin Rebote'}
+                            </button>
+                        </div>
+
+                        <div style="display: flex; gap: 0.35rem;">
+                            ${!c.completed
+                                ? `<button class="btn btn-emerald" style="font-size: 0.74rem; padding: 4px 10px;" onclick="toggleComplete('${c.id}')">✓ Finalizar</button>`
+                                : `<button class="btn btn-outline" style="font-size: 0.74rem; padding: 4px 10px;" onclick="toggleComplete('${c.id}')">↺ Reabrir</button>`
+                            }
+                            <button class="btn btn-outline" style="color: var(--crimson); font-size: 0.73rem; padding: 4px 7px;" title="Eliminar caso" onclick="deleteCase('${c.id}')">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function normalizeKey(val) {
+            return String(val || '').trim().toLowerCase();
+        }
+
+        function findMatchingCases(criteria, excludeId = null) {
+            const inv = normalizeKey(criteria.invoice);
+            const asn = normalizeKey(criteria.asn);
+            const part = normalizeKey(criteria.partNumber);
+
+            if (!inv && !asn && !part) return [];
+
+            return state.cases
+                .filter(c => c.id !== excludeId)
+                .map(c => {
+                    const matchedFields = [];
+                    if (inv && normalizeKey(c.invoice) === inv) matchedFields.push(`Factura (${c.invoice})`);
+                    if (asn && normalizeKey(c.asn) === asn) matchedFields.push(`ASN (${c.asn})`);
+                    if (part && normalizeKey(c.partNumber) === part) matchedFields.push(`Parte (${c.partNumber})`);
+                    return { caseItem: c, matchedFields };
+                })
+                .filter(entry => entry.matchedFields.length > 0);
+        }
+
+        function checkFormDuplicates(mode) {
+            const isCreate = mode === 'create';
+            const criteria = {
+                invoice: document.getElementById(isCreate ? 'fInvoice' : 'eInvoice').value,
+                asn: document.getElementById(isCreate ? 'fAsn' : 'eAsn').value,
+                partNumber: document.getElementById(isCreate ? 'fPartNumber' : 'ePartNumber').value
+            };
+            const excludeId = isCreate ? null : document.getElementById('eId').value;
+            const matches = findMatchingCases(criteria, excludeId);
+
+            const alertBox = document.getElementById(isCreate ? 'createDupAlert' : 'editDupAlert');
+            const matchesContainer = document.getElementById(isCreate ? 'createDupMatches' : 'editDupMatches');
+            const overrideCheckbox = document.getElementById(isCreate ? 'createDupOverride' : 'editDupOverride');
+
+            if (matches.length === 0) {
+                alertBox.style.display = 'none';
+                matchesContainer.innerHTML = '';
+                overrideCheckbox.checked = false;
+                return matches;
+            }
+
+            alertBox.style.display = 'flex';
+            matchesContainer.innerHTML = matches.map(({ caseItem: c, matchedFields }) => {
+                const stateLabel = !c.completed
+                    ? `<strong style="color: var(--intl-orange);">EN TRABAJO POR ${escapeHTML(c.assignee)}</strong> (${escapeHTML(c.status)})`
+                    : `<strong style="color: var(--emerald);">FINALIZADO POR ${escapeHTML(c.assignee)}</strong>`;
+
+                return `
+                    <div class="dup-match-item">
+                        <div style="font-size: 0.76rem;">
+                            <div>Coincide por: <strong>${escapeHTML(matchedFields.join(', '))}</strong></div>
+                            <div>${stateLabel} • Prioridad: <strong>${escapeHTML(c.urgency || 'Normal')}</strong></div>
+                        </div>
+                        <button type="button" class="btn btn-navy" style="font-size: 0.72rem; padding: 3px 8px;" onclick="jumpToCase('${c.id}')">
+                            Ver caso
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            return matches;
+        }
+
+        function jumpToCase(id) {
+            closeEditModal();
+
+            const target = state.cases.find(c => c.id === id);
+            if (!target) {
+                showToast('El caso ya no se encuentra en el tablero');
+                return;
+            }
+
+            if (state.currentRole !== 'Fer' && state.currentRole !== target.assignee) {
+                state.currentRole = target.assignee;
+                state.memberFilter = null;
+                document.querySelectorAll('.profile-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.role === state.currentRole);
+                });
+                renderAll();
+            } else if (state.currentRole === 'Fer' && state.memberFilter && state.memberFilter !== target.assignee) {
+                state.memberFilter = null;
+                renderAll();
+            }
+
+            setTimeout(() => {
+                const cardEl = document.getElementById(`card-${id}`);
+                if (cardEl) {
+                    cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    cardEl.classList.add('highlight-flash');
+                    setTimeout(() => cardEl.classList.remove('highlight-flash'), 2200);
+                }
+            }, 80);
+        }
+
+        function clearRadarSearch() {
+            document.getElementById('radarSearchInput').value = '';
+            renderRadar();
+        }
+
+        function renderRadar() {
+            const summaryEl = document.getElementById('radarOwnerSummary');
+            const resultsEl = document.getElementById('radarResultsBox');
+            const query = normalizeKey(document.getElementById('radarSearchInput')?.value || '');
+
+            const activeCases = state.cases.filter(c => !c.completed);
+
+            summaryEl.innerHTML = TEAM_MEMBERS.map(member => {
+                const count = activeCases.filter(c => c.assignee === member).length;
+                return `
+                    <div class="radar-owner-chip">
+                        <span class="role-dot" style="background-color: ${MEMBER_COLORS[member]};"></span>
+                        <span>${member}:</span>
+                        <strong style="color: var(--intl-orange);">${count} activo${count === 1 ? '' : 's'}</strong>
+                    </div>
+                `;
+            }).join('');
+
+            if (!query) {
+                const sample = activeCases.slice(0, 6);
+                if (sample.length === 0) {
+                    resultsEl.innerHTML = `<div style="font-size: 0.78rem; color: var(--text-muted);">No hay casos activos en este momento.</div>`;
+                    return;
+                }
+
+                resultsEl.innerHTML = `
+                    <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.35rem;">
+                        Casos Activos Tomados (${activeCases.length} en proceso):
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.5rem;">
+                        ${sample.map(c => `
+                            <div class="dup-match-item" style="background-color: #FAFBFC; border-color: #E2E8F0;">
+                                <div style="font-size: 0.75rem;">
+                                    <span class="tag tag-in-progress" style="margin-bottom: 2px;">${escapeHTML(c.assignee)}</span>
+                                    <div><strong>Factura:</strong> ${escapeHTML(c.invoice || '-')} • <strong>ASN:</strong> ${escapeHTML(c.asn || '-')}</div>
+                                    <div style="color: var(--text-muted);">Parte: ${escapeHTML(c.partNumber || '-')} • ${escapeHTML(c.status)}</div>
+                                </div>
+                                <button type="button" class="btn btn-outline" style="font-size: 0.7rem; padding: 3px 7px;" onclick="jumpToCase('${c.id}')">Ver caso</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                return;
+            }
+
+            const matches = state.cases.filter(c => {
+                const haystack = [
+                    c.assignee, c.invoice, c.asn, c.partNumber,
+                    c.vendorName, c.vendorCode, c.status, c.urgency
+                ].map(v => normalizeKey(v)).join(' ');
+                return haystack.includes(query);
+            });
+
+            if (matches.length === 0) {
+                resultsEl.innerHTML = `
+                    <div style="padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); background-color: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; font-size: 0.78rem; font-weight: 600;">
+                        Libre para tomar: Ningún caso activo o registrado coincide con "<strong>${escapeHTML(query)}</strong>".
+                    </div>
+                `;
+                return;
+            }
+
+            resultsEl.innerHTML = `
+                <div style="display: flex; flex-direction: column; gap: 0.45rem;">
+                    ${matches.map(c => {
+                        const badge = !c.completed
+                            ? `<span class="tag tag-in-progress">YA EN PROCESO • ${escapeHTML(c.assignee)}</span>`
+                            : `<span class="tag tag-completed-dup">FINALIZADO • ${escapeHTML(c.assignee)}</span>`;
+                        return `
+                            <div class="dup-match-item">
+                                <div style="font-size: 0.76rem;">
+                                    ${badge}
+                                    <strong style="margin-left: 4px;">Factura:</strong> ${escapeHTML(c.invoice || '-')} |
+                                    <strong>ASN:</strong> ${escapeHTML(c.asn || '-')} |
+                                    <strong>Parte:</strong> ${escapeHTML(c.partNumber || '-')}
+                                    <div style="color: var(--text-muted); margin-top: 2px;">${escapeHTML(c.vendorName || 'Sin proveedor')} — <em>${escapeHTML(c.status)}</em></div>
+                                </div>
+                                <button type="button" class="btn btn-navy" style="font-size: 0.72rem; padding: 3px 8px;" onclick="jumpToCase('${c.id}')">Ver caso</button>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function handleCreateCase(e) {
+            e.preventDefault();
+            const now = new Date();
+            const timeStr = now.toTimeString().slice(0, 5);
+
+            const draft = {
+                assignee: document.getElementById('fAssignee').value || 'Diego',
+                urgency: document.getElementById('fUrgency').value || 'Normal',
+                source: document.getElementById('fSource').value.trim(),
+                invoice: document.getElementById('fInvoice').value.trim(),
+                vendorCode: document.getElementById('fVendorCode').value.trim(),
+                vendorName: document.getElementById('fVendorName').value.trim(),
+                line: document.getElementById('fLine').value.trim(),
+                asn: document.getElementById('fAsn').value.trim(),
+                partNumber: document.getElementById('fPartNumber').value.trim(),
+                qty: document.getElementById('fQty').value.trim(),
+                amount: document.getElementById('fAmount').value.trim(),
+                status: document.getElementById('fStatus').value
+            };
+
+            const dupMatches = findMatchingCases(draft, null);
+            const overrideChecked = document.getElementById('createDupOverride').checked;
+            if (dupMatches.length > 0 && !overrideChecked) {
+                checkFormDuplicates('create');
+                const owners = [...new Set(dupMatches.map(m => m.caseItem.assignee))].join(', ');
+                showToast(`Ya existe un caso relacionado con ${owners}. Revísalo o marca confirmar.`);
+                return;
+            }
+
+            const newCase = {
+                id: 'c-' + Date.now(),
+                ...draft,
+                completed: false,
+                rebound: false,
+                createdAt: timeStr,
+                documents: [...pendingCreateDocs]
+            };
+
+            state.cases.unshift(newCase);
+            saveState();
+
+            const currentAssignee = document.getElementById('fAssignee').value;
+            document.getElementById('newCaseForm').reset();
+            document.getElementById('fAssignee').value = currentAssignee;
+            document.getElementById('createDupAlert').style.display = 'none';
+            document.getElementById('createDupOverride').checked = false;
+            pendingCreateDocs = [];
+            renderCreatePendingDocs();
+
+            renderAll();
+            showToast(`Caso agregado para ${newCase.assignee}${newCase.documents.length ? ` con ${newCase.documents.length} doc(s)` : ''}`);
+        }
+
+        function updateCaseStatus(id, newStatus) {
+            const target = state.cases.find(c => c.id === id);
+            if (!target) return;
+            target.status = newStatus;
+            saveState();
+            renderAll();
+            showToast('Estatus actualizado');
+        }
+
+        function toggleComplete(id) {
+            const target = state.cases.find(c => c.id === id);
+            if (!target) return;
+            target.completed = !target.completed;
+            saveState();
+            renderAll();
+            showToast(target.completed ? 'Caso finalizado correctamente' : 'Caso reabierto a pendientes');
+        }
+
+        function toggleRebound(id) {
+            const target = state.cases.find(c => c.id === id);
+            if (!target) return;
+            target.rebound = !target.rebound;
+            saveState();
+            renderAll();
+            showToast(target.rebound ? 'Marcado con rebote (afecta KPI 3)' : 'Marcado limpio sin rebote');
+        }
+
+        function deleteCase(id) {
+            state.cases = state.cases.filter(c => c.id !== id);
+            saveState();
+            renderAll();
+            showToast('Caso eliminado');
+        }
+
+        function openEditModal(id) {
+            const c = state.cases.find(item => item.id === id);
+            if (!c) return;
+
+            document.getElementById('eId').value = c.id;
+            document.getElementById('eAssignee').value = c.assignee || 'Diego';
+            document.getElementById('eUrgency').value = c.urgency || 'Normal';
+            document.getElementById('eSource').value = c.source || '';
+            document.getElementById('eInvoice').value = c.invoice || '';
+            document.getElementById('eVendorCode').value = c.vendorCode || '';
+            document.getElementById('eVendorName').value = c.vendorName || '';
+            document.getElementById('eLine').value = c.line || '';
+            document.getElementById('eAsn').value = c.asn || '';
+            document.getElementById('ePartNumber').value = c.partNumber || '';
+            document.getElementById('eQty').value = c.qty !== undefined ? c.qty : '';
+            document.getElementById('eAmount').value = c.amount !== undefined ? c.amount : '';
+            document.getElementById('eStatus').value = c.status || STATUS_OPTIONS[0];
+            renderEditDocsUI(c);
+            checkFormDuplicates('edit');
+
+            document.getElementById('editModal').classList.add('open');
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').classList.remove('open');
+        }
+
+        function saveEditedCase(e) {
+            e.preventDefault();
+            const id = document.getElementById('eId').value;
+            const target = state.cases.find(item => item.id === id);
+            if (!target) return;
+
+            const updatedDraft = {
+                assignee: document.getElementById('eAssignee').value,
+                urgency: document.getElementById('eUrgency').value,
+                source: document.getElementById('eSource').value.trim(),
+                invoice: document.getElementById('eInvoice').value.trim(),
+                vendorCode: document.getElementById('eVendorCode').value.trim(),
+                vendorName: document.getElementById('eVendorName').value.trim(),
+                line: document.getElementById('eLine').value.trim(),
+                asn: document.getElementById('eAsn').value.trim(),
+                partNumber: document.getElementById('ePartNumber').value.trim(),
+                qty: document.getElementById('eQty').value.trim(),
+                amount: document.getElementById('eAmount').value.trim(),
+                status: document.getElementById('eStatus').value
+            };
+
+            const dupMatches = findMatchingCases(updatedDraft, id);
+            const overrideChecked = document.getElementById('editDupOverride').checked;
+            if (dupMatches.length > 0 && !overrideChecked) {
+                checkFormDuplicates('edit');
+                const owners = [...new Set(dupMatches.map(m => m.caseItem.assignee))].join(', ');
+                showToast(`Coincide con otro caso de ${owners}. Revísalo o marca confirmar cambio.`);
+                return;
+            }
+
+            Object.assign(target, updatedDraft);
+
+            saveState();
+            closeEditModal();
+            renderAll();
+            showToast('Caso actualizado correctamente');
+        }
+
+        function loadDemoData(notify) {
+            state.cases = getDefaultDemoCases();
+            saveState();
+            renderAll();
+            if (notify) showToast('Datos de demostración del equipo cargados');
+        }
+
+        function toggleGuide() {
+            const body = document.getElementById('guideBody');
+            const isHidden = body.style.display === 'none';
+            body.style.display = isHidden ? 'grid' : 'none';
+        }
+
+        function openUrgentSummary() {
+            const urgentCases = getVisibleCases().filter(c => !c.completed && c.urgency !== 'Normal');
+            document.getElementById('infoModalTitle').textContent = 'Casos Urgentes Activos';
+
+            if (urgentCases.length === 0) {
+                document.getElementById('infoModalBody').innerHTML = '<p>No hay casos urgentes pendientes en este momento.</p>';
+            } else {
+                document.getElementById('infoModalBody').innerHTML = `
+                    <ul style="padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.55rem;">
+                        ${urgentCases.map(c => `
+                            <li>
+                                <strong>[${escapeHTML(c.urgency)}]</strong> —
+                                <strong>${escapeHTML(c.assignee)}</strong>:
+                                Factura <strong>${escapeHTML(c.invoice || 'S/N')}</strong>
+                                (${escapeHTML(c.vendorName || 'Sin proveedor')}) —
+                                <em>${escapeHTML(c.status)}</em>
+                            </li>
+                        `).join('')}
+                    </ul>
+                `;
+            }
+
+            document.getElementById('infoModalFooter').innerHTML =
+                `<button class="btn btn-primary" onclick="closeInfoModal()">Cerrar</button>`;
+            document.getElementById('infoModal').classList.add('open');
+        }
+
+        function openConfirmClear() {
+            document.getElementById('infoModalTitle').textContent = 'Confirmar Limpieza del Tablero';
+            document.getElementById('infoModalBody').innerHTML =
+                '<p>¿Deseas vaciar todos los casos actuales del tablero para iniciar un turno en ceros?</p>';
+            document.getElementById('infoModalFooter').innerHTML = `
+                <button class="btn btn-outline" onclick="closeInfoModal()">Cancelar</button>
+                <button class="btn" style="background-color: var(--crimson); color: #FFFFFF;" onclick="confirmClearAll()">Sí, Vaciar Todo</button>
+            `;
+            document.getElementById('infoModal').classList.add('open');
+        }
+
+        function confirmClearAll() {
+            state.cases = [];
+            saveState();
+            closeInfoModal();
+            renderAll();
+            showToast('Tablero limpio en ceros');
+        }
+
+        function closeInfoModal() {
+            document.getElementById('infoModal').classList.remove('open');
+        }
+
+        function exportCSV() {
+            const headers = [
+                'Responsable', 'Prioridad', 'Source', 'Factura', 'Codigo_Proveedor',
+                'Nombre_Proveedor', 'Linea', 'ASN', 'Numero_Parte', 'Cantidad_Partes',
+                'Monto_USD', 'Estatus', 'Documentos_Adjuntos', 'Finalizado', 'Con_Rebote', 'Hora'
+            ];
+
+            const rows = getVisibleCases().map(c => [
+                c.assignee,
+                c.urgency,
+                c.source,
+                c.invoice,
+                c.vendorCode,
+                c.vendorName,
+                c.line,
+                c.asn,
+                c.partNumber,
+                c.qty,
+                c.amount,
+                c.status,
+                (c.documents && c.documents.length) ? c.documents.length : 0,
+                c.completed ? 'SI' : 'NO',
+                c.rebound ? 'SI' : 'NO',
+                c.createdAt
+            ].map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(','));
+
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Reporte_EAP_Equipo_Fer_' + new Date().toISOString().slice(0, 10) + '.csv';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('Reporte CSV descargado');
+        }
+
+        function formatBytes(bytes) {
+            if (!bytes || bytes <= 0) return '0 KB';
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function getDocTypeBadge(doc) {
+            const name = (doc.name || '').toLowerCase();
+            const type = (doc.type || '').toLowerCase();
+            if (type.includes('pdf') || name.endsWith('.pdf')) return 'PDF';
+            if (type.startsWith('image/') || /\.(png|jpg|jpeg|webp|gif|svg)$/.test(name)) return 'IMG';
+            if (name.endsWith('.csv')) return 'CSV';
+            return 'DOC';
+        }
+
+        function readFilesToDocs(fileList, uploaderName) {
+            const files = Array.from(fileList || []);
+            const nowStr = new Date().toTimeString().slice(0, 5);
+            return Promise.all(files.map(file => new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    resolve({
+                        id: 'doc-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+                        name: file.name,
+                        type: file.type || 'application/octet-stream',
+                        size: file.size,
+                        uploadedBy: uploaderName,
+                        uploadedAt: nowStr,
+                        dataUrl: reader.result
+                    });
+                };
+                reader.onerror = () => resolve(null);
+                reader.readAsDataURL(file);
+            }))).then(items => items.filter(Boolean));
+        }
+
+        function handleZoneDragOver(e, zoneId) {
+            e.preventDefault();
+            const el = document.getElementById(zoneId);
+            if (el) el.classList.add('drag-over');
+        }
+
+        function handleZoneDragLeave(zoneId) {
+            const el = document.getElementById(zoneId);
+            if (el) el.classList.remove('drag-over');
+        }
+
+        async function handleCreateFilesSelect(e) {
+            const uploader = document.getElementById('fAssignee').value || state.currentRole;
+            const docs = await readFilesToDocs(e.target.files, uploader);
+            pendingCreateDocs.push(...docs);
+            e.target.value = '';
+            renderCreatePendingDocs();
+        }
+
+        async function handleCreateFilesDrop(e) {
+            e.preventDefault();
+            handleZoneDragLeave('createDropzone');
+            const uploader = document.getElementById('fAssignee').value || state.currentRole;
+            const docs = await readFilesToDocs(e.dataTransfer.files, uploader);
+            pendingCreateDocs.push(...docs);
+            renderCreatePendingDocs();
+        }
+
+        function removePendingCreateDoc(docId) {
+            pendingCreateDocs = pendingCreateDocs.filter(d => d.id !== docId);
+            renderCreatePendingDocs();
+        }
+
+        function renderCreatePendingDocs() {
+            const container = document.getElementById('createPendingDocsList');
+            if (!pendingCreateDocs.length) {
+                container.innerHTML = '';
+                return;
+            }
+            container.innerHTML = pendingCreateDocs.map(d => `
+                <span class="doc-chip">
+                    <span class="tag tag-line">${getDocTypeBadge(d)}</span>
+                    <span>${escapeHTML(d.name)}</span>
+                    <span style="color: var(--text-light);">(${formatBytes(d.size)})</span>
+                    <button type="button" style="border:none; background:none; color:var(--crimson); font-weight:800; cursor:pointer; margin-left:2px;" onclick="removePendingCreateDoc('${d.id}')">✕</button>
+                </span>
+            `).join('');
+        }
+
+        function renderEditDocsUI(c) {
+            const docs = Array.isArray(c.documents) ? c.documents : [];
+            document.getElementById('editDocsSummary').textContent = `${docs.length} documento(s) adjunto(s)`;
+            const list = document.getElementById('editDocsChipList');
+            if (!docs.length) {
+                list.innerHTML = '';
+                return;
+            }
+            list.innerHTML = docs.map(d => `
+                <span class="doc-chip">
+                    <span class="tag tag-line">${getDocTypeBadge(d)}</span>
+                    <span style="cursor:pointer; text-decoration:underline;" onclick="openViewerModal('${c.id}', '${d.id}')">${escapeHTML(d.name)}</span>
+                    <button type="button" style="border:none; background:none; color:var(--crimson); font-weight:800; cursor:pointer; margin-left:2px;" onclick="deleteDocFromCase('${c.id}', '${d.id}', true)">✕</button>
+                </span>
+            `).join('');
+        }
+
+        async function handleEditFilesUpload(e) {
+            const caseId = document.getElementById('eId').value;
+            const target = state.cases.find(c => c.id === caseId);
+            if (!target) return;
+            const uploader = state.currentRole === 'Fer' ? 'Fer' : state.currentRole;
+            const docs = await readFilesToDocs(e.target.files, uploader);
+            e.target.value = '';
+            if (!docs.length) return;
+            target.documents = [...(target.documents || []), ...docs];
+            saveState();
+            renderEditDocsUI(target);
+            renderAll();
+            showToast(`${docs.length} documento(s) adjuntado(s) al caso`);
+        }
+
+        function openViewerFromEdit() {
+            const caseId = document.getElementById('eId').value;
+            closeEditModal();
+            openViewerModal(caseId);
+        }
+
+        function openViewerModal(caseId, preselectDocId = null) {
+            const c = state.cases.find(item => item.id === caseId);
+            if (!c) return;
+            if (!Array.isArray(c.documents)) c.documents = [];
+
+            viewerState.caseId = c.id;
+            viewerState.zoom = 1;
+            viewerState.activeDocId = preselectDocId || (c.documents[0] ? c.documents[0].id : null);
+
+            const titleRef = c.invoice ? `Factura ${c.invoice}` : (c.asn ? `ASN ${c.asn}` : 'Caso sin folio');
+            document.getElementById('viewerModalTitle').textContent = `Documentos del Caso — ${titleRef}`;
+            document.getElementById('viewerModalSub').textContent =
+                `Responsable: ${c.assignee} • Proveedor: ${c.vendorName || 'Sin especificar'} • Estatus: ${c.status}`;
+
+            renderViewerContent();
+            document.getElementById('viewerModal').classList.add('open');
+        }
+
+        function closeViewerModal() {
+            document.getElementById('viewerModal').classList.remove('open');
+            viewerState.caseId = null;
+            viewerState.activeDocId = null;
+        }
+
+        function selectViewerDoc(docId) {
+            viewerState.activeDocId = docId;
+            viewerState.zoom = 1;
+            renderViewerContent();
+        }
+
+        function adjustViewerZoom(delta) {
+            viewerState.zoom = Math.min(3, Math.max(0.4, Number((viewerState.zoom + delta).toFixed(2))));
+            const img = document.getElementById('viewerPreviewImage');
+            if (img) {
+                img.style.transform = `scale(${viewerState.zoom})`;
+            }
+            document.getElementById('viewerZoomLabel').textContent = `${Math.round(viewerState.zoom * 100)}%`;
+        }
+
+        function resetViewerZoom() {
+            viewerState.zoom = 1;
+            const img = document.getElementById('viewerPreviewImage');
+            if (img) {
+                img.style.transform = 'scale(1)';
+            }
+            document.getElementById('viewerZoomLabel').textContent = '100%';
+        }
+
+        async function handleViewerFilesUpload(e) {
+            const target = state.cases.find(c => c.id === viewerState.caseId);
+            if (!target) return;
+            const uploader = state.currentRole === 'Fer' ? 'Fer' : state.currentRole;
+            const docs = await readFilesToDocs(e.target.files, uploader);
+            e.target.value = '';
+            if (!docs.length) return;
+            target.documents = [...(target.documents || []), ...docs];
+            viewerState.activeDocId = docs[0].id;
+            viewerState.zoom = 1;
+            saveState();
+            renderViewerContent();
+            renderAll();
+            showToast(`${docs.length} documento(s) agregado(s)`);
+        }
+
+        async function handleViewerFilesDrop(e) {
+            e.preventDefault();
+            handleZoneDragLeave('viewerCanvas');
+            const target = state.cases.find(c => c.id === viewerState.caseId);
+            if (!target) return;
+            const uploader = state.currentRole === 'Fer' ? 'Fer' : state.currentRole;
+            const docs = await readFilesToDocs(e.dataTransfer.files, uploader);
+            if (!docs.length) return;
+            target.documents = [...(target.documents || []), ...docs];
+            viewerState.activeDocId = docs[0].id;
+            viewerState.zoom = 1;
+            saveState();
+            renderViewerContent();
+            renderAll();
+            showToast(`${docs.length} documento(s) agregado(s)`);
+        }
+
+        function deleteDocFromCase(caseId, docId, fromEditModal = false) {
+            const target = state.cases.find(c => c.id === caseId);
+            if (!target || !Array.isArray(target.documents)) return;
+            target.documents = target.documents.filter(d => d.id !== docId);
+            saveState();
+            renderAll();
+            if (fromEditModal) {
+                renderEditDocsUI(target);
+            }
+            if (viewerState.caseId === caseId) {
+                if (viewerState.activeDocId === docId) {
+                    viewerState.activeDocId = target.documents[0] ? target.documents[0].id : null;
+                }
+                renderViewerContent();
+            }
+            showToast('Documento eliminado del caso');
+        }
+
+        function deleteActiveDoc() {
+            if (!viewerState.caseId || !viewerState.activeDocId) return;
+            deleteDocFromCase(viewerState.caseId, viewerState.activeDocId, false);
+        }
+
+        function downloadActiveDoc() {
+            const target = state.cases.find(c => c.id === viewerState.caseId);
+            if (!target) return;
+            const doc = (target.documents || []).find(d => d.id === viewerState.activeDocId);
+            if (!doc || !doc.dataUrl) return;
+            const a = document.createElement('a');
+            a.href = doc.dataUrl;
+            a.download = doc.name || 'documento_caso';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        function renderViewerContent() {
+            const target = state.cases.find(c => c.id === viewerState.caseId);
+            if (!target) return;
+
+            const docs = Array.isArray(target.documents) ? target.documents : [];
+            document.getElementById('viewerDocCountBadge').textContent = docs.length;
+
+            const listEl = document.getElementById('viewerDocList');
+            const canvasEl = document.getElementById('viewerCanvas');
+            const infoEl = document.getElementById('viewerActiveFileInfo');
+            const zoomBox = document.getElementById('viewerZoomControls');
+            const dlBtn = document.getElementById('viewerDownloadBtn');
+            const delBtn = document.getElementById('viewerDeleteBtn');
+
+            if (docs.length === 0) {
+                listEl.innerHTML = `<div style="font-size: 0.76rem; color: var(--text-muted); padding: 0.5rem;">No hay archivos en este caso.</div>`;
+                infoEl.textContent = 'Sin archivos seleccionados';
+                zoomBox.style.display = 'none';
+                dlBtn.style.display = 'none';
+                delBtn.style.display = 'none';
+                canvasEl.innerHTML = `
+                    <div style="text-align: center; color: #94A3B8; max-width: 380px;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">📄</div>
+                        <div style="font-weight: 700; color: #E2E8F0; margin-bottom: 0.25rem;">Este caso aún no tiene documentos</div>
+                        <div style="font-size: 0.78rem;">Haz clic en <strong>"+ Subir Más Documentos"</strong> arriba o arrastra tus archivos PDF, imágenes o CSV directamente aquí.</div>
+                    </div>
+                `;
+                return;
+            }
+
+            let activeDoc = docs.find(d => d.id === viewerState.activeDocId);
+            if (!activeDoc) {
+                activeDoc = docs[0];
+                viewerState.activeDocId = activeDoc.id;
+            }
+
+            listEl.innerHTML = docs.map(d => {
+                const isActive = d.id === activeDoc.id;
+                return `
+                    <div class="viewer-doc-item ${isActive ? 'active' : ''}" onclick="selectViewerDoc('${d.id}')">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.35rem;">
+                            <span class="tag tag-line">${getDocTypeBadge(d)}</span>
+                            <span style="font-size: 0.68rem; color: var(--text-light);">${formatBytes(d.size)}</span>
+                        </div>
+                        <div style="font-size: 0.79rem; font-weight: 700; color: var(--navy); word-break: break-word;">
+                            ${escapeHTML(d.name)}
+                        </div>
+                        <div style="font-size: 0.68rem; color: var(--text-muted);">
+                            Subido por <strong>${escapeHTML(d.uploadedBy || 'Equipo')}</strong> • ${escapeHTML(d.uploadedAt || '')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            infoEl.textContent = `${activeDoc.name} (${formatBytes(activeDoc.size)})`;
+            dlBtn.style.display = 'inline-flex';
+            delBtn.style.display = 'inline-flex';
+
+            const badge = getDocTypeBadge(activeDoc);
+            if (badge === 'PDF') {
+                zoomBox.style.display = 'none';
+                canvasEl.innerHTML = `<iframe src="${activeDoc.dataUrl}" title="${escapeHTML(activeDoc.name)}"></iframe>`;
+            } else if (badge === 'IMG') {
+                zoomBox.style.display = 'flex';
+                document.getElementById('viewerZoomLabel').textContent = `${Math.round(viewerState.zoom * 100)}%`;
+                canvasEl.innerHTML = `
+                    <img id="viewerPreviewImage"
+                         src="${activeDoc.dataUrl}"
+                         alt="${escapeHTML(activeDoc.name)}"
+                         style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); transform: scale(${viewerState.zoom}); transform-origin: center center; transition: transform 0.15s ease;">
+                `;
+            } else {
+                zoomBox.style.display = 'none';
+                let decodedText = '';
+                try {
+                    const base64Part = (activeDoc.dataUrl || '').split(',')[1] || '';
+                    decodedText = decodeURIComponent(escape(atob(base64Part)));
+                } catch (err) {
+                    decodedText = 'Vista previa de texto no disponible para este formato. Usa el botón Descargar para abrirlo en tu equipo.';
+                }
+                canvasEl.innerHTML = `<pre class="viewer-text-reader">${escapeHTML(decodedText)}</pre>`;
+            }
+        }
+
+        window.onload = initApp;
+    </script>
+</body>
+</html>
