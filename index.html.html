@@ -192,6 +192,16 @@
             flex-wrap: wrap;
         }
 
+        .sync-status-pill {
+            font-size: 0.72rem;
+            color: #E2E8F0;
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-dark);
+            padding: 0.35rem 0.65rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+        }
+
         .btn {
             display: inline-flex;
             align-items: center;
@@ -207,12 +217,17 @@
             white-space: nowrap;
         }
 
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
         .btn-header {
             background-color: rgba(255, 255, 255, 0.08);
             color: #F1F5F9;
             border-color: var(--border-dark);
         }
-        .btn-header:hover {
+        .btn-header:hover:not(:disabled) {
             background-color: rgba(255, 255, 255, 0.18);
             color: #FFFFFF;
         }
@@ -222,7 +237,7 @@
             color: #FFD3BA;
             border-color: rgba(255, 90, 0, 0.55);
         }
-        .btn-demo:hover {
+        .btn-demo:hover:not(:disabled) {
             background-color: var(--intl-orange);
             color: #FFFFFF;
         }
@@ -232,7 +247,7 @@
             color: #FECACA;
             border-color: rgba(220, 38, 38, 0.5);
         }
-        .btn-danger-soft:hover {
+        .btn-danger-soft:hover:not(:disabled) {
             background-color: var(--crimson);
             color: #FFFFFF;
         }
@@ -241,7 +256,7 @@
             background-color: var(--intl-orange);
             color: #FFFFFF;
         }
-        .btn-primary:hover {
+        .btn-primary:hover:not(:disabled) {
             background-color: var(--intl-orange-hover);
             box-shadow: 0 3px 8px rgba(255, 90, 0, 0.35);
         }
@@ -250,7 +265,7 @@
             background-color: var(--navy);
             color: #FFFFFF;
         }
-        .btn-navy:hover {
+        .btn-navy:hover:not(:disabled) {
             background-color: var(--navy-hover);
         }
 
@@ -258,7 +273,7 @@
             background-color: var(--emerald);
             color: #FFFFFF;
         }
-        .btn-emerald:hover {
+        .btn-emerald:hover:not(:disabled) {
             background-color: #047857;
         }
 
@@ -267,7 +282,7 @@
             border-color: var(--border-color);
             color: var(--text-main);
         }
-        .btn-outline:hover {
+        .btn-outline:hover:not(:disabled) {
             background-color: #F8FAFC;
             border-color: #CBD5E1;
         }
@@ -488,7 +503,7 @@
             margin-bottom: 0.45rem;
         }
 
-        /* FORMULARIO DE ALTA RÁPIDA (CAMPOS 100% OPCIONALES) */
+        /* FORMULARIO DE ALTA RÁPIDA */
         .form-card {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -666,7 +681,6 @@
             border: 1px solid #BAE6FD;
         }
 
-        /* ETIQUETA ANTI-DUPLICACIÓN / YA EN PROCESO */
         .tag-in-progress {
             background-color: var(--intl-orange-light);
             color: #9A3412;
@@ -679,7 +693,6 @@
             border: 1px solid var(--emerald-border);
         }
 
-        /* ALERTA EN VIVO ANTI-DUPLICADOS EN FORMULARIO Y MODAL */
         .dup-alert-box {
             margin-top: 0.75rem;
             padding: 0.75rem 0.9rem;
@@ -706,7 +719,6 @@
             flex-wrap: wrap;
         }
 
-        /* RADAR DE CASOS ACTIVOS / ANTI-DUPLICADOS */
         .radar-card {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -794,7 +806,6 @@
             border-top: 1px dashed #E2E8F0;
         }
 
-        /* BOTÓN Y PANEL DE DOCUMENTOS POR CASO */
         .btn-docs {
             background-color: var(--navy-light);
             color: var(--navy);
@@ -854,7 +865,6 @@
             color: var(--navy);
         }
 
-        /* VISOR DE DOCUMENTOS CÓMODO Y AMPLIO */
         .viewer-modal-card {
             background-color: #FFFFFF;
             border-radius: var(--radius-lg);
@@ -980,7 +990,6 @@
             }
         }
 
-        /* GUÍA OPERATIVA COLAPSABLE */
         .guide-section {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -1033,7 +1042,6 @@
             color: var(--text-muted);
         }
 
-        /* MODALES Y NOTIFICACIONES TOAST */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -1184,8 +1192,12 @@
                 </button>
             </div>
 
-            <!-- ACCIONES RÁPIDAS -->
+            <!-- ACCIONES RÁPIDAS + SYNC -->
             <div class="header-actions">
+                <button id="btnSincronizar" type="button" class="btn btn-primary" onclick="sincronizarAhora({ silencioso: false })" title="Traer cambios recientes de Google Sheets">
+                    🔄 Sincronizar
+                </button>
+                <span id="estadoSync" class="sync-status-pill">Sync: pendiente</span>
                 <button class="btn btn-demo" onclick="loadDemoData(true)" title="Cargar casos de ejemplo">
                     Cargar Demo Equipo
                 </button>
@@ -1304,7 +1316,7 @@
             <div id="radarResultsBox"></div>
         </section>
 
-        <!-- FORMULARIO DE ALTA RÁPIDA (TODOS LOS CAMPOS OPCIONALES) -->
+        <!-- FORMULARIO DE ALTA RÁPIDA (CAMPOS 100% OPCIONALES) -->
         <section class="form-card" aria-label="Registrar Nuevo Caso">
             <div class="section-heading" style="margin-bottom: 0.75rem;">
                 <h2>
@@ -1720,6 +1732,7 @@
     <script>
         const STORAGE_KEY = 'intl_motors_eap_equipo_fer_v2';
         const SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyZLHgtC9LHIG1EBdmumWkAHTNGcNkxOFT9B9SOslfCk6n3-UsO3A5VegIiNOYzSL2jRw/exec';
+        const INTERVALO_SYNC_MS = 15000;
         const TEAM_MEMBERS = ['Fer', 'Diego', 'Arleth', 'Dayana'];
         const MEMBER_COLORS = {
             'Fer': '#0B1F3A',
@@ -1743,12 +1756,31 @@
             cases: []
         };
 
+        let sincronizando = false;
         let pendingCreateDocs = [];
         let viewerState = {
             caseId: null,
             activeDocId: null,
             zoom: 1
         };
+
+        function actualizarEstadoSync(texto) {
+            const el = document.getElementById('estadoSync');
+            if (el) el.textContent = texto;
+        }
+
+        function usuarioEstaEditando() {
+            const active = document.activeElement;
+            const escribiendo = Boolean(
+                active &&
+                (active.tagName === 'INPUT' ||
+                 active.tagName === 'TEXTAREA' ||
+                 active.tagName === 'SELECT' ||
+                 active.isContentEditable)
+            );
+            const modalAbierto = Boolean(document.querySelector('.modal-backdrop.open'));
+            return escribiendo || modalAbierto;
+        }
 
         function createDemoSvgDataUrl(title, subtitle, lines) {
             const rowsSvg = lines.map((line, idx) =>
@@ -1963,6 +1995,65 @@
             return getDefaultDemoCases();
         }
 
+        function mergeSheetCasesPreservingLocalDocs(sheetCases) {
+            const localById = new Map((state.cases || []).map(c => [c.id, c]));
+            return sheetCases.map(sc => {
+                const localMatch = localById.get(sc.id);
+                const localDocs = localMatch && Array.isArray(localMatch.documents) ? localMatch.documents : [];
+                return {
+                    ...sc,
+                    completed: sc.completed === true || String(sc.completed).toLowerCase() === 'true',
+                    rebound: sc.rebound === true || String(sc.rebound).toLowerCase() === 'true',
+                    documents: Array.isArray(sc.documents) && sc.documents.length > 0 ? sc.documents : localDocs
+                };
+            });
+        }
+
+        async function cargarCasosDesdeSheet() {
+            if (!SHEETS_WEB_APP_URL) return false;
+            const sep = SHEETS_WEB_APP_URL.includes('?') ? '&' : '?';
+            const url = `${SHEETS_WEB_APP_URL}${sep}t=${Date.now()}`;
+            const res = await fetch(url, { cache: 'no-store' });
+            if (!res.ok) throw new Error('Respuesta no OK');
+            const data = await res.json();
+            if (data && Array.isArray(data.cases)) {
+                state.cases = mergeSheetCasesPreservingLocalDocs(data.cases);
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cases));
+                } catch (e) {}
+                return true;
+            }
+            return false;
+        }
+
+        async function sincronizarAhora({ silencioso = false } = {}) {
+            if (!SHEETS_WEB_APP_URL || sincronizando) return;
+            sincronizando = true;
+            const btn = document.getElementById('btnSincronizar');
+            if (btn) btn.disabled = true;
+            if (!silencioso) actualizarEstadoSync('Sincronizando...');
+
+            try {
+                const ok = await cargarCasosDesdeSheet();
+                if (ok) {
+                    renderAll();
+                    const hora = new Date().toLocaleTimeString('es-MX', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit'
+                    });
+                    actualizarEstadoSync(`Sync ${hora}`);
+                    if (!silencioso) showToast('Tablero sincronizado con Google Sheets');
+                }
+            } catch (err) {
+                actualizarEstadoSync('Modo local');
+                if (!silencioso) showToast('No se pudo sincronizar con Google Sheets');
+            } finally {
+                sincronizando = false;
+                if (btn) btn.disabled = false;
+            }
+        }
+
         async function initApp() {
             const now = new Date();
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
@@ -1973,25 +2064,19 @@
             state.cases = loadFromLocalStorageFallback();
             renderAll();
 
-            if (!SHEETS_WEB_APP_URL) return;
+            await sincronizarAhora({ silencioso: true });
 
-            try {
-                const res = await fetch(SHEETS_WEB_APP_URL, { cache: 'no-store' });
-                if (!res.ok) throw new Error('Respuesta no OK');
-                const data = await res.json();
-                if (data && Array.isArray(data.cases)) {
-                    state.cases = data.cases.map(c => ({
-                        ...c,
-                        completed: c.completed === true || String(c.completed).toLowerCase() === 'true',
-                        rebound: c.rebound === true || String(c.rebound).toLowerCase() === 'true',
-                        documents: Array.isArray(c.documents) ? c.documents : []
-                    }));
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cases));
-                    renderAll();
+            setInterval(() => {
+                if (!document.hidden && !usuarioEstaEditando()) {
+                    sincronizarAhora({ silencioso: true });
                 }
-            } catch (err) {
-                showToast('Modo local activo: no se pudo sincronizar con Google Sheets');
-            }
+            }, INTERVALO_SYNC_MS);
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && !usuarioEstaEditando()) {
+                    sincronizarAhora({ silencioso: true });
+                }
+            });
         }
 
         function saveState() {
@@ -2003,6 +2088,7 @@
 
             if (!SHEETS_WEB_APP_URL) return;
 
+            actualizarEstadoSync('Guardando...');
             const cleanCasesForSheet = state.cases.map(({ documents, ...rest }) => rest);
 
             fetch(SHEETS_WEB_APP_URL, {
@@ -2013,7 +2099,15 @@
                     action: 'syncAll',
                     cases: cleanCasesForSheet
                 })
+            }).then(() => {
+                const hora = new Date().toLocaleTimeString('es-MX', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+                actualizarEstadoSync(`Guardado ${hora}`);
             }).catch(() => {
+                actualizarEstadoSync('Error al guardar');
                 showToast('No se pudo enviar el cambio a Google Sheets');
             });
         }
