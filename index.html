@@ -1144,7 +1144,6 @@
     <header>
         <div class="header-container">
             <div class="brand-box">
-                <!-- Logotipo Vectorial Geométrico de Diamante Naranja International Motors -->
                 <div class="intl-logo-lockup" title="International Motors">
                     <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
                         <path d="M18 2L34 18L18 34L2 18L18 2Z" fill="#FF5A00"/>
@@ -1218,7 +1217,6 @@
 
         <!-- PANEL DE 3 KPIs OPERATIVOS -->
         <section class="kpi-grid" aria-label="Indicadores Clave de Desempeño">
-            <!-- KPI 1: Avance del Día -->
             <div class="kpi-card">
                 <div class="kpi-header">
                     <span class="kpi-title" id="kpi1Label">1. Avance del Día (Bandeja Limpia)</span>
@@ -1233,7 +1231,6 @@
                 </div>
             </div>
 
-            <!-- KPI 2: Casos Activos en Investigación ("En el Aire") -->
             <div class="kpi-card" style="border-top-color: var(--navy);">
                 <div class="kpi-header">
                     <span class="kpi-title" id="kpi2Label">2. En Investigación ("En el Aire")</span>
@@ -1248,7 +1245,6 @@
                 </div>
             </div>
 
-            <!-- KPI 3: Efectividad a la Primera (Sin Rebote) -->
             <div class="kpi-card" style="border-top-color: var(--emerald);">
                 <div class="kpi-header">
                     <span class="kpi-title" id="kpi3Label">3. Efectividad Sin Rebote</span>
@@ -1308,7 +1304,7 @@
             <div id="radarResultsBox"></div>
         </section>
 
-        <!-- FORMULARIO DE ALTA RÁPIDA (TODOS LOS CAMPOS OPCIONALES) -->
+        <!-- FORMULARIO DE ALTA RÁPIDA (CAMPOS 100% OPCIONALES) -->
         <section class="form-card" aria-label="Registrar Nuevo Caso">
             <div class="section-heading" style="margin-bottom: 0.75rem;">
                 <h2>
@@ -1428,7 +1424,6 @@
                 </div>
             </form>
 
-            <!-- AVISO EN VIVO DE DUPLICIDAD / YA EN PROCESO (ALTA) -->
             <div id="createDupAlert" class="dup-alert-box" style="display: none;">
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
                     <strong>Coincidencia detectada: Este registro ya figura en el tablero</strong>
@@ -1443,7 +1438,6 @@
 
         <!-- TABLERO KANBAN DE 2 COLUMNAS -->
         <section class="kanban-grid" aria-label="Tablero de Casos">
-            <!-- COLUMNA IZQUIERDA: EN PROCESO (PENDIENTES) -->
             <div class="kanban-column">
                 <div class="column-header">
                     <div class="column-title">
@@ -1454,7 +1448,6 @@
                 <div id="pendingList" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
             </div>
 
-            <!-- COLUMNA DERECHA: FINALIZADOS HOY -->
             <div class="kanban-column">
                 <div class="column-header">
                     <div class="column-title" style="color: var(--emerald);">
@@ -1466,7 +1459,7 @@
             </div>
         </section>
 
-        <!-- GUÍA OPERATIVA INTEGRADA (BAAN / CUMMINS / CXP) -->
+        <!-- GUÍA OPERATIVA INTEGRADA -->
         <section class="guide-section">
             <div class="guide-header" onclick="toggleGuide()">
                 <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 0.9rem;">
@@ -1624,7 +1617,6 @@
                     </div>
                 </form>
 
-                <!-- AVISO EN VIVO DE DUPLICIDAD / YA EN PROCESO (EDICIÓN) -->
                 <div id="editDupAlert" class="dup-alert-box" style="display: none;">
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
                         <strong>Coincidencia con otro caso del equipo</strong>
@@ -1661,7 +1653,6 @@
             </div>
 
             <div class="viewer-workspace">
-                <!-- LISTA LATERAL DE DOCUMENTOS ADJUNTOS -->
                 <aside class="viewer-sidebar">
                     <div style="padding: 0.65rem 0.85rem; border-bottom: 1px solid var(--border-color); font-size: 0.74rem; font-weight: 800; color: var(--navy); text-transform: uppercase; display: flex; justify-content: space-between;">
                         <span>Archivos del Caso</span>
@@ -1670,7 +1661,6 @@
                     <div id="viewerDocList" class="viewer-doc-list"></div>
                 </aside>
 
-                <!-- ÁREA AMPLIA DE VISUALIZACIÓN -->
                 <div class="viewer-stage">
                     <div class="viewer-toolbar">
                         <div id="viewerActiveFileInfo" style="font-weight: 700; color: #F8FAFC;">
@@ -1721,7 +1711,6 @@
         </div>
     </div>
 
-    <!-- CONTENEDOR DE NOTIFICACIONES TOAST -->
     <div id="toastContainer" class="toast-container"></div>
 
     <footer>
@@ -1729,11 +1718,8 @@
     </footer>
 
     <script>
-        /* ==========================================================================
-           LÓGICA DE ESTADO Y PERSISTENCIA (GOOGLE SHEETS + LOCALSTORAGE)
-           ========================================================================== */
         const STORAGE_KEY = 'intl_motors_eap_equipo_fer_v2';
-        const SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxrVv1QNOaNRHHEGwmZBmISERIBLK20G7eWuty6CQTbDkaFXfVUdSUm6to_K9qBc1jD8Q/exec';
+        const SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyZLHgtC9LHIG1EBdmumWkAHTNGcNkxOFT9B9SOslfCk6n3-UsO3A5VegIiNOYzSL2jRw/exec';
         const TEAM_MEMBERS = ['Fer', 'Diego', 'Arleth', 'Dayana'];
         const MEMBER_COLORS = {
             'Fer': '#0B1F3A',
@@ -1764,7 +1750,6 @@
             zoom: 1
         };
 
-        // Genera documentos visuales de muestra nítidos en SVG Data URL para la demostración
         function createDemoSvgDataUrl(title, subtitle, lines) {
             const rowsSvg = lines.map((line, idx) =>
                 `<text x="48" y="${175 + idx * 34}" font-family="Arial, sans-serif" font-size="16" fill="#1E293B">${line}</text>`
@@ -1783,7 +1768,6 @@
             return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
         }
 
-        // Datos iniciales precargados para presentación ejecutiva
         function getDefaultDemoCases() {
             return [
                 {
@@ -2047,9 +2031,6 @@
             }, 2800);
         }
 
-        /* ==========================================================================
-           CAMBIO DE PERFIL Y FILTROS
-           ========================================================================== */
         function switchRole(role) {
             state.currentRole = role;
             state.memberFilter = null;
@@ -2079,9 +2060,6 @@
             return state.cases;
         }
 
-        /* ==========================================================================
-           RENDERIZADO DE KPIs, EQUIPO Y TARJETAS KANBAN
-           ========================================================================== */
         function renderAll() {
             const visible = getVisibleCases();
             const pending = visible.filter(c => !c.completed);
@@ -2325,9 +2303,6 @@
                 .replace(/"/g, '&quot;');
         }
 
-        /* ==========================================================================
-           INTELIGENCIA ANTI-DUPLICACIÓN / YA EN PROCESO & RADAR ACTIVO
-           ========================================================================== */
         function normalizeKey(val) {
             return String(val || '').trim().toLowerCase();
         }
@@ -2515,9 +2490,6 @@
             `;
         }
 
-        /* ==========================================================================
-           OPERACIONES CRUD SOBRE CASOS
-           ========================================================================== */
         function handleCreateCase(e) {
             e.preventDefault();
             const now = new Date();
@@ -2605,9 +2577,6 @@
             showToast('Caso eliminado');
         }
 
-        /* ==========================================================================
-           MODAL EDITAR / ACTUALIZAR
-           ========================================================================== */
         function openEditModal(id) {
             const c = state.cases.find(item => item.id === id);
             if (!c) return;
@@ -2673,9 +2642,6 @@
             showToast('Caso actualizado correctamente');
         }
 
-        /* ==========================================================================
-           UTILIDADES: DEMO, EXPORTAR CSV, LIMPIAR Y GUÍA
-           ========================================================================== */
         function loadDemoData(notify) {
             state.cases = getDefaultDemoCases();
             saveState();
@@ -2763,15 +2729,14 @@
                 c.completed ? 'SI' : 'NO',
                 c.rebound ? 'SI' : 'NO',
                 c.createdAt
-            ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+            ].map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(','));
 
-            const csvContent = '﻿' + [headers.join(','), ...rows].join('
-');
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
-            link.download = `Reporte_EAP_Equipo_Fer_${new Date().toISOString().slice(0, 10)}.csv`;
+            link.download = 'Reporte_EAP_Equipo_Fer_' + new Date().toISOString().slice(0, 10) + '.csv';
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
@@ -2779,9 +2744,6 @@
             showToast('Reporte CSV descargado');
         }
 
-        /* ==========================================================================
-           GESTIÓN DE ARCHIVOS Y VISOR DE DOCUMENTOS POR CASO
-           ========================================================================== */
         function formatBytes(bytes) {
             if (!bytes || bytes <= 0) return '0 KB';
             if (bytes < 1024) return bytes + ' B';
